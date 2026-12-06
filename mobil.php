@@ -1,18 +1,24 @@
 <?php
 // MODUL DATA MOBIL: validasi, tambah, edit, hapus, pencarian, dan tampilan data kendaraan.
+// Memanggil autentikasi agar halaman hanya dapat diakses admin yang sudah login.
 require_once 'auth.php';
+// Menghubungkan halaman dengan database ONE RENT.
 require_once 'koneksi.php';
+// Menyamakan zona waktu proses tanggal dan waktu dengan WIB.
 date_default_timezone_set('Asia/Jakarta');
 
 // Mengamankan output HTML
 function e($data) {
+    // Mengubah karakter khusus agar data tidak ditafsirkan sebagai kode HTML.
     return htmlspecialchars($data ?? "", ENT_QUOTES, "UTF-8");
 }
 
 // Memeriksa dan memformat nomor polisi
 function formatPlat($plat) {
+    // Menghapus spasi berlebih dan menyeragamkan huruf menjadi kapital.
     $plat = strtoupper(preg_replace('/\s+/', '', trim($plat)));
 
+    // Memastikan nomor polisi terdiri dari huruf depan, angka, dan huruf belakang.
     if (!preg_match('/^([A-Z]{1,2})(\d{1,4})([A-Z]{1,3})$/', $plat, $hasil)) {
         return false;
     }
@@ -24,6 +30,7 @@ function formatPlat($plat) {
 function formatSeat($seat) {
     $seat = trim($seat);
 
+    // Memastikan kapasitas kursi menggunakan angka dan satuan Seat.
     if (!preg_match('/^[1-9][0-9]? Seat$/i', $seat)) {
         return false;
     }
@@ -33,13 +40,16 @@ function formatSeat($seat) {
 
 // Mengambil dan memvalidasi data mobil dari form
 function ambilDataMobil($post) {
+    // Mengambil nilai input dan menghapus spasi di awal maupun akhir.
     $merk = trim($post['merk_mobil'] ?? '');
     $plat = formatPlat($post['plat_kendaraan'] ?? '');
     $seat = formatSeat($post['seat_row'] ?? '');
 
+    // Mengambil tarif dalam bentuk teks, lalu mengubahnya menjadi angka jika valid.
     $tarifRaw = trim((string)($post['tarif_sewa'] ?? ''));
     $tarif = is_numeric($tarifRaw) ? (float)$tarifRaw : 0;
 
+    // Mengambil status mobil yang dipilih melalui form.
     $status = $post['status_mobil'] ?? '';
 
     if (!in_array($status, ['Tersedia', 'Perawatan'], true)) {
@@ -62,6 +72,7 @@ function ambilDataMobil($post) {
         return false;
     }
 
+    // Mengembalikan data yang sudah dibersihkan dan lolos pemeriksaan.
     return [
         'merk' => $merk,
         'plat' => $plat,
@@ -71,9 +82,11 @@ function ambilDataMobil($post) {
     ];
 }
 
+// Menyiapkan variabel untuk menampilkan notifikasi berhasil atau gagal.
 $pesan = "";
 $error = "";
 
+// Menandai apakah halaman sedang menerima pengiriman data dari form.
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 // ==============================
 // PROSES TAMBAH MOBIL
@@ -94,6 +107,7 @@ if ($isPost && isset($_POST['tambah_mobil'])) {
         mysqli_stmt_bind_param($cekPlat, "s", $data['plat']);
         mysqli_stmt_execute($cekPlat);
 
+        // Mengambil hasil query untuk mengetahui apakah plat sudah digunakan.
         $hasilCek = mysqli_stmt_get_result($cekPlat);
         $platTerdaftar = mysqli_num_rows($hasilCek) > 0;
 
@@ -110,6 +124,7 @@ if ($isPost && isset($_POST['tambah_mobil'])) {
                 WHERE id_mobil REGEXP '^MBL[0-9]+$'
             ");
 
+            // Mengambil nomor urut ID terbesar untuk menentukan ID berikutnya.
             $hasilID = mysqli_fetch_assoc($queryID);
             $nomorBaru = (int)($hasilID['nomor'] ?? 0) + 1;
             $idMobil = "MBL" . str_pad($nomorBaru, 3, "0", STR_PAD_LEFT);
@@ -121,6 +136,7 @@ if ($isPost && isset($_POST['tambah_mobil'])) {
                 VALUES (?, ?, ?, ?, ?, ?)
             ");
 
+            // Memasangkan nilai data ke parameter query INSERT.
             mysqli_stmt_bind_param(
                 $stmt,
                 "sssssd",
@@ -148,6 +164,7 @@ if ($isPost && isset($_POST['tambah_mobil'])) {
 // ==============================
 if ($isPost && isset($_POST['hapus_mobil'])) {
 
+    // Mengambil ID mobil yang dipilih untuk dihapus.
     $idMobil = trim($_POST['id_mobil'] ?? '');
 
     if ($idMobil === '') {
@@ -163,6 +180,7 @@ if ($isPost && isset($_POST['hapus_mobil'])) {
         mysqli_stmt_execute($cekMobil);
 
         $hasilCek = mysqli_stmt_get_result($cekMobil);
+        // Memastikan ID tersebut benar-benar terdaftar di database.
         $mobilDitemukan = mysqli_num_rows($hasilCek) > 0;
 
         mysqli_stmt_close($cekMobil);
@@ -171,7 +189,8 @@ if ($isPost && isset($_POST['hapus_mobil'])) {
             $error = "Data mobil tidak ditemukan.";
         } else {
 
-            // Menghapus mobil
+            // Menghapus data mobil berdasarkan ID yang dipilih admin.
+            // Penghapusan dapat gagal jika data masih terhubung dengan transaksi atau reservasi.
             $stmt = mysqli_prepare($conn,
                 "DELETE FROM mobil WHERE id_mobil = ?"
             );
@@ -194,6 +213,7 @@ if ($isPost && isset($_POST['hapus_mobil'])) {
 // ==============================
 if ($isPost && isset($_POST['edit_mobil'])) {
 
+    // Mengambil ID mobil yang akan diperbarui serta memvalidasi input edit.
     $idMobil = trim($_POST['id_mobil'] ?? '');
     $data = ambilDataMobil($_POST);
 
@@ -218,7 +238,7 @@ if ($isPost && isset($_POST['edit_mobil'])) {
             $error = "Data mobil tidak ditemukan.";
         } else {
 
-            // Memeriksa apakah mobil masih disewa
+            // Memeriksa apakah mobil masih memiliki transaksi sewa yang belum dikembalikan.
             $aktif = mysqli_prepare($conn, "
                 SELECT t.id_transaksi
                 FROM transaksisewa t
@@ -237,7 +257,7 @@ if ($isPost && isset($_POST['edit_mobil'])) {
 
             mysqli_stmt_close($aktif);
 
-            // Jika masih disewa, status tidak boleh diubah manual
+            // Jika masih disewa, status dipertahankan sebagai Disewa agar tidak berubah manual.
             if ($sedangDisewa) {
                 $data['status'] = 'Disewa';
             }
@@ -262,7 +282,7 @@ if ($isPost && isset($_POST['edit_mobil'])) {
                 $error = "Nomor polisi sudah digunakan oleh mobil lain!";
             } else {
 
-                // Memperbarui data mobil
+                // Menyimpan perubahan informasi mobil ke database berdasarkan ID mobil.
                 $stmt = mysqli_prepare($conn, "
                     UPDATE mobil
                     SET plat_kendaraan = ?,
@@ -299,6 +319,7 @@ if ($isPost && isset($_POST['edit_mobil'])) {
 // ==============================
 // PESAN BERHASIL
 // ==============================
+// Membaca parameter URL untuk menampilkan notifikasi setelah proses berhasil.
 if (isset($_GET['berhasil'])) {
     $pesan = "Data mobil berhasil ditambahkan!";
 }
@@ -313,16 +334,19 @@ if (isset($_GET['dihapus'])) {
 // ==============================
 // MENGAMBIL DATA MOBIL
 // ==============================
+// Mengambil seluruh data mobil dan mengurutkannya berdasarkan ID.
 $result = mysqli_query($conn,
     "SELECT * FROM mobil ORDER BY id_mobil ASC"
 );
 if (!$result) {
     die("Gagal mengambil data mobil: " . mysqli_error($conn));
 }
+// Menyiapkan jumlah mobil serta penghitung berdasarkan status.
 $totalMobil = mysqli_num_rows($result);
 $dataMobil = [];
 $totalTersedia = 0;
 $totalDisewa = 0;
+// Memasukkan setiap baris hasil query ke array untuk ditampilkan pada tabel.
 while ($row = mysqli_fetch_assoc($result)) {
     $dataMobil[] = $row;
     $status = strtolower(trim($row['status_mobil']));
@@ -334,6 +358,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 }
 ?>
 
+<!-- BAGIAN TAMPILAN: struktur halaman Data Mobil ONE RENT. -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -346,7 +371,8 @@ while ($row = mysqli_fetch_assoc($result)) {
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="style.css">
+    <!-- Memuat stylesheet utama untuk mengatur tampilan halaman. -->
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -470,6 +496,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             <?php endif; ?>
 
             <!-- SUMMARY -->
+            <!-- Ringkasan jumlah seluruh mobil berdasarkan statusnya. -->
             <div class="car-summary">
 
                 <div class="car-summary-card">
@@ -490,6 +517,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             </div>
 
             <!-- TABEL MOBIL -->
+            <!-- Tabel utama untuk menampilkan data mobil dari database. -->
             <div class="panel car-table-panel">
 
                 <div class="car-toolbar">
@@ -565,7 +593,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
                                     <td>
                                         <span class="car-status <?= $statusClass ?>">
-                                            <?= e($status) ?>
+                                            <?= e(strtoupper($status)) ?>
                                         </span>
                                     </td>
 
@@ -573,13 +601,16 @@ while ($row = mysqli_fetch_assoc($result)) {
                                         <div class="action-buttons">                                        
                                         <button class="action-btn detail-btn" type="button"
                                                 title="Detail"
+                                                style="color: #58A0E9 !important;"
                                                 data-id="<?= e($mobil["id_mobil"]) ?>"
                                                 data-merk="<?= e($mobil["merk_mobil"]) ?>"
                                                 data-plat="<?= e($mobil["plat_kendaraan"]) ?>"
                                                 data-seat="<?= e($mobil["seat_row"]) ?>"
                                                 data-tarif="<?= e($mobil["tarif_sewa"]) ?>"
                                                 data-status="<?= e($mobil["status_mobil"]) ?>">
-                                                <i data-lucide="eye"></i>
+                                                <i data-lucide="eye"
+                                                style="color: #58A0E9 !important; stroke: #58A0E9 !important;"
+                                                ></i>
                                         </button>                                           
                                         <button class="action-btn edit-btn" type="button"
                                             title="Edit"
@@ -625,6 +656,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             </div>
 
             <!-- FORM TAMBAH MOBIL -->
+            <!-- Popup form untuk menambahkan data mobil baru. -->
             <div class="car-form-panel" id="carFormPanel">
 
                 <div class="car-form-header">
@@ -691,7 +723,7 @@ while ($row = mysqli_fetch_assoc($result)) {
             </div>
 
 
-<!-- POPUP EDIT MOBIL -->
+<!-- POPUP EDIT MOBIL: form untuk memperbarui data kendaraan yang dipilih. -->
 <div class="car-form-panel" id="editFormPanel">
 
     <div class="car-form-header">
@@ -759,7 +791,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 </div>
 
 
-<!-- POPUP KONFIRMASI HAPUS -->
+<!-- POPUP KONFIRMASI HAPUS: meminta persetujuan sebelum data dihapus. -->
 <div class="delete-modal" id="deleteModal">
 
     <div class="delete-modal-content">
@@ -802,7 +834,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     </div>
 </div>
 
-<!-- POPUP DETAIL MOBIL -->
+<!-- POPUP DETAIL MOBIL: menampilkan informasi lengkap kendaraan. -->
 <div class="detail-modal" id="detailModal">
 
     <div class="detail-modal-content">
@@ -865,6 +897,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     </main>
 </div>
 
+<!-- Memuat JavaScript eksternal untuk interaksi tombol, sidebar, pencarian, dan popup. -->
 <script src="script.js"></script>
 </body>
 </html>

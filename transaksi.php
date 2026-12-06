@@ -6,6 +6,7 @@ require_once 'module_helper.php';
 // =====================================
 // PROSES TAMBAH DAN HAPUS TRANSAKSI
 // =====================================
+$redirect = 'transaksi.php';
 
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -42,7 +43,7 @@ try {
                 "SELECT r.id_reservasi,
                         r.id_mobil,
                         r.status_reservasi,
-                        m.tarif_sewa,
+                        COALESCE(r.snapshot_tarif_sewa,m.tarif_sewa) AS tarif_sewa,
                         m.status_mobil
                  FROM reservasi r
                  JOIN mobil m ON r.id_mobil = m.id_mobil
@@ -69,11 +70,6 @@ try {
                 [$rid]
             )) {
                 throw new Exception('Reservasi ini sudah memiliki transaksi sewa.');
-            }
-
-            // Memastikan mobil tersedia
-            if (strtolower($res['status_mobil']) !== 'tersedia') {
-                throw new Exception('Mobil tidak lagi tersedia untuk transaksi ini.');
             }
 
             // Menghitung durasi dan total harga
@@ -137,6 +133,7 @@ try {
                 number_format($total, 0, ',', '.') . '.'
             );
 
+            $redirect = 'pembayaran.php?transaksi_id=' . urlencode($id);
         }
 
         // =====================================
@@ -243,7 +240,7 @@ try {
 
 // Redirect setelah POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    header('Location: transaksi.php');
+    header('Location: ' . $redirect);
     exit;
 }
 
@@ -251,15 +248,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // =====================================
 // MENGAMBIL DATA RESERVASI
 // =====================================
+$selectedReservation = trim($_GET['reservasi_id'] ?? '');
 
 $reservations = rows(
     $conn,
     "SELECT
         r.id_reservasi,
-        p.nama_penyewa,
-        m.merk_mobil,
-        m.plat_kendaraan,
-        m.tarif_sewa
+        COALESCE(r.snapshot_nama_penyewa,p.nama_penyewa) AS nama_penyewa,
+        COALESCE(r.snapshot_merk_mobil,m.merk_mobil) AS merk_mobil,
+        COALESCE(r.snapshot_plat_kendaraan,m.plat_kendaraan) AS plat_kendaraan,
+        COALESCE(r.snapshot_tarif_sewa,m.tarif_sewa) AS tarif_sewa
 
      FROM reservasi r
 
@@ -274,7 +272,6 @@ $reservations = rows(
 
      WHERE t.id_transaksi IS NULL
         AND LOWER(r.status_reservasi) = 'disetujui'
-        AND LOWER(m.status_mobil) = 'tersedia'
 
      ORDER BY r.tanggal_reservasi DESC"
 );
@@ -283,15 +280,30 @@ $reservations = rows(
 // =====================================
 // MENGAMBIL DATA TRANSAKSI
 // =====================================
-
 $data = rows(
     $conn,
-    'SELECT
+    "SELECT
         t.*,
         r.id_reservasi,
-        p.nama_penyewa,
-        m.merk_mobil,
-        m.plat_kendaraan
+        COALESCE(r.snapshot_nama_penyewa,p.nama_penyewa) AS nama_penyewa,
+        COALESCE(r.snapshot_merk_mobil,m.merk_mobil) AS merk_mobil,
+        COALESCE(r.snapshot_plat_kendaraan,m.plat_kendaraan) AS plat_kendaraan,
+
+        CASE
+            WHEN EXISTS (
+                SELECT 1
+                FROM pengembalian pg
+                WHERE pg.id_transaksi = t.id_transaksi
+            ) THEN 'Selesai'
+
+            WHEN CURDATE() < t.tanggal_mulai
+                THEN 'Menunggu'
+
+            WHEN CURDATE() > t.tanggal_selesai
+                THEN 'Terlambat'
+
+            ELSE 'Berlangsung'
+        END AS status_transaksi
 
      FROM transaksisewa t
 
@@ -304,14 +316,13 @@ $data = rows(
      JOIN mobil m
         ON r.id_mobil = m.id_mobil
 
-     ORDER BY t.tanggal_mulai DESC'
+     ORDER BY t.id_transaksi DESC"
 );
 
 
 // =====================================
 // TAMPILAN HALAMAN
 // =====================================
-
 beginPage(
     'Transaksi Sewa',
     'Kelola transaksi penyewaan mobil ONE RENT.',
@@ -332,7 +343,6 @@ beginPage(
 <!-- =====================================
      FORM TAMBAH TRANSAKSI
 ===================================== -->
-
 <div class="module-panel module-form-wrap">
 
     <h3>Tambah Transaksi Sewa</h3>
@@ -345,7 +355,6 @@ beginPage(
             Reservasi
 
             <select name="id_reservasi" required>
-
                 <option value="">Pilih reservasi</option>
 
                 <?php foreach ($reservations as $r): ?>
@@ -353,6 +362,7 @@ beginPage(
                     <option
                         value="<?= h($r['id_reservasi']) ?>"
                         data-tarif="<?= h($r['tarif_sewa']) ?>"
+                        <?= $selectedReservation === $r['id_reservasi'] ? 'selected' : '' ?>
                     >
                         <?= h(
                             $r['id_reservasi'] .
@@ -451,7 +461,6 @@ beginPage(
 <!-- =====================================
      DAFTAR TRANSAKSI
 ===================================== -->
-
 <div class="module-panel">
 
     <div class="module-toolbar">
@@ -464,11 +473,14 @@ beginPage(
             </p>
         </div>
 
-        <input
-            id="searchTable"
-            type="search"
-            placeholder="Cari transaksi, pelanggan, mobil..."
-        >
+        <div class="module-search">
+            <i data-lucide="search"></i>
+            <input
+                id="searchTable"
+                type="search"
+                placeholder="Cari transaksi, pelanggan, mobil..."
+            >
+        </div>
 
     </div>
 
@@ -480,12 +492,10 @@ beginPage(
             <thead>
                 <tr>
                     <th>ID Transaksi</th>
-                    <th>ID Reservasi</th>
                     <th>Pelanggan</th>
                     <th>Mobil</th>
-                    <th>Mulai</th>
-                    <th>Selesai</th>
                     <th>Total Harga</th>
+                    <th>Status</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -496,7 +506,7 @@ beginPage(
                 <?php if (!$data): ?>
 
                     <tr>
-                        <td colspan="8" class="empty-row">
+                        <td colspan="6" class="empty-row">
                             Belum ada transaksi.
                         </td>
                     </tr>
@@ -506,14 +516,24 @@ beginPage(
 
                 <?php foreach ($data as $r): ?>
 
+                    <?php
+                    $statusClass = '';
+
+                    if ($r['status_transaksi'] === 'Menunggu') {
+                        $statusClass = 'waiting';
+                    } elseif ($r['status_transaksi'] === 'Berlangsung') {
+                        $statusClass = 'ongoing';
+                    } elseif ($r['status_transaksi'] === 'Terlambat') {
+                        $statusClass = 'late';
+                    } elseif ($r['status_transaksi'] === 'Selesai') {
+                        $statusClass = 'completed';
+                    }
+                    ?>
+
                     <tr>
 
                         <td>
                             <?= h($r['id_transaksi']) ?>
-                        </td>
-
-                        <td>
-                            <?= h($r['id_reservasi']) ?>
                         </td>
 
                         <td>
@@ -529,14 +549,6 @@ beginPage(
                         </td>
 
                         <td>
-                            <?= h($r['tanggal_mulai']) ?>
-                        </td>
-
-                        <td>
-                            <?= h($r['tanggal_selesai']) ?>
-                        </td>
-
-                        <td>
                             Rp <?= number_format(
                                 (float)$r['total_harga'],
                                 0,
@@ -545,28 +557,36 @@ beginPage(
                             ) ?>
                         </td>
 
+                        <td>
+                            <span class="transaction-status <?= h($statusClass) ?>">
+                                <?= h(strtoupper($r['status_transaksi'])) ?>
+                            </span>
+                        </td>
 
-                        <!-- TOMBOL AKSI HAPUS -->
+
+                        <!-- TOMBOL DETAIL -->
                         <td>
 
                             <div class="action-buttons">
 
                                 <button
-                                    class="action-btn delete-btn"
+                                    class="action-btn detail-btn"
                                     type="button"
-                                    title="Hapus"
+                                    title="Detail"
 
                                     data-id="<?= h($r['id_transaksi']) ?>"
-
-                                    data-merk="<?= h($r['nama_penyewa']) ?>"
-
-                                    data-plat="<?= h(
-                                        $r['merk_mobil'] .
-                                        ' - ' .
-                                        $r['plat_kendaraan']
-                                    ) ?>"
+                                    data-reservasi="<?= h($r['id_reservasi']) ?>"
+                                    data-pelanggan="<?= h($r['nama_penyewa']) ?>"
+                                    data-mobil="<?= h($r['merk_mobil']) ?>"
+                                    data-plat="<?= h($r['plat_kendaraan']) ?>"
+                                    data-mulai="<?= h($r['tanggal_mulai']) ?>"
+                                    data-selesai="<?= h($r['tanggal_selesai']) ?>"
+                                    data-total="<?= h(number_format((float)$r['total_harga'], 0, ',', '.')) ?>"
+                                    data-status="<?= h($r['status_transaksi']) ?>"
                                 >
-                                    <i data-lucide="trash-2"></i>
+                                    <i data-lucide="eye"
+                                    style="color: #58A0E9 !important; stroke: #58A0E9 !important;"
+                                    ></i>
                                 </button>
 
                             </div>
@@ -587,9 +607,123 @@ beginPage(
 
 
 <!-- =====================================
+     POPUP DETAIL TRANSAKSI
+===================================== -->
+<div class="transaction-modal" id="detailModal">
+
+    <div class="transaction-modal-content">
+
+        <div class="transaction-modal-header">
+
+            <div>
+                <h3>Detail Transaksi</h3>
+                <p class="muted">Informasi lengkap penyewaan mobil.</p>
+            </div>
+
+            <button
+                type="button"
+                class="transaction-close-btn"
+                id="closeDetail"
+                title="Tutup"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <div class="transaction-detail-grid">
+
+            <div class="transaction-detail-item">
+                <span>ID Transaksi</span>
+                <strong id="detailId">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>ID Reservasi</span>
+                <strong id="detailReservasi">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>Nama Pelanggan</span>
+                <strong id="detailPelanggan">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>Mobil</span>
+                <strong id="detailMobil">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>Nomor Polisi</span>
+                <strong id="detailPlat">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>Tanggal Mulai</span>
+                <strong id="detailMulai">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>Tanggal Selesai</span>
+                <strong id="detailSelesai">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>Total Harga</span>
+                <strong id="detailTotal">-</strong>
+            </div>
+
+            <div class="transaction-detail-item">
+                <span>Status Transaksi</span>
+                <strong id="detailStatus">-</strong>
+            </div>
+
+        </div>
+
+
+        <!-- AKSI DETAIL -->
+        <div class="transaction-modal-actions">
+
+            <form method="POST" action="transaksi.php" id="deleteTransactionForm">
+
+                <input type="hidden" name="action" value="delete">
+
+                <input
+                    type="hidden"
+                    name="id"
+                    id="detailDeleteId"
+                >
+
+                <button
+                    type="submit"
+                    class="confirm-delete-btn"
+                    id="deleteTransactionBtn"
+                >
+                    <i data-lucide="trash-2"></i>
+                    Hapus Transaksi
+                </button>
+
+            </form>
+
+            <button
+                type="button"
+                class="cancel-btn"
+                id="closeDetailBottom"
+            >
+                Tutup
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
      POPUP KONFIRMASI HAPUS
 ===================================== -->
-
 <div class="delete-modal" id="deleteModal">
 
     <div class="delete-modal-content">
@@ -598,13 +732,11 @@ beginPage(
             <i data-lucide="alert-triangle"></i>
         </div>
 
-
         <h3>Hapus Data Transaksi?</h3>
 
         <p class="delete-description">
             Apakah kamu yakin ingin menghapus transaksi berikut?
         </p>
-
 
         <div class="delete-car-info">
 
@@ -618,7 +750,6 @@ beginPage(
 
         </div>
 
-
         <div class="delete-warning">
 
             <i data-lucide="alert-circle"></i>
@@ -629,45 +760,26 @@ beginPage(
 
         </div>
 
+        <div class="delete-modal-actions">
 
-        <!-- FORM KONFIRMASI -->
-        <form method="POST" action="transaksi.php">
-
-            <input
-                type="hidden"
-                name="action"
-                value="delete"
+            <button
+                type="button"
+                class="cancel-btn"
+                id="cancelDelete"
             >
+                Batal
+            </button>
 
-            <input
-                type="hidden"
-                name="id"
-                id="deleteCarId"
+            <button
+                type="button"
+                class="confirm-delete-btn"
+                id="confirmDelete"
             >
+                <i data-lucide="trash-2"></i>
+                Hapus Transaksi
+            </button>
 
-
-            <div class="delete-modal-actions">
-
-                <button
-                    type="button"
-                    class="cancel-btn"
-                    id="cancelDelete"
-                >
-                    Batal
-                </button>
-
-
-                <button
-                    type="submit"
-                    class="confirm-delete-btn"
-                >
-                    <i data-lucide="trash-2"></i>
-                    Hapus Transaksi
-                </button>
-
-            </div>
-
-        </form>
+        </div>
 
     </div>
 
@@ -675,9 +787,208 @@ beginPage(
 
 
 <!-- =====================================
+     CSS TAMBAHAN TRANSAKSI
+===================================== -->
+<style>
+
+/* =====================================
+   STATUS TRANSAKSI
+===================================== */
+
+.transaction-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 9px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid;
+}
+
+/* Menunggu - Abu-abu kebiruan */
+.transaction-status.waiting {
+    background: rgba(103, 111, 157, 0.25);
+    color: #BFC2D2;
+    border-color: rgba(103, 111, 157, 0.4);
+}
+
+/* Berlangsung - Biru */
+.transaction-status.ongoing {
+    background: rgba(70, 144, 218, 0.15);
+    color: #75B5F0;
+    border-color: rgba(70, 144, 218, 0.3);
+}
+
+/* Terlambat - Merah */
+.transaction-status.late {
+    background: rgba(217, 83, 79, 0.15);
+    color: #E87979;
+    border-color: rgba(217, 83, 79, 0.3);
+}
+
+/* Selesai - Hijau */
+.transaction-status.completed {
+    background: rgba(85, 184, 137, 0.15);
+    color: #55B889;
+    border-color: rgba(85, 184, 137, 0.25);
+}
+
+/* =====================================
+   POPUP DETAIL TRANSAKSI
+===================================== */
+
+.transaction-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .55);
+}
+
+.transaction-modal.show {
+    display: flex;
+}
+
+.transaction-modal-content {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.transaction-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.transaction-modal-header h3 {
+    margin: 0 0 5px;
+}
+
+.transaction-modal-header p {
+    margin: 0;
+    font-size: 12px;
+}
+
+
+/* TOMBOL X */
+.transaction-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.transaction-close-btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--white);
+}
+
+
+/* DETAIL */
+.transaction-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.transaction-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.transaction-detail-item span {
+    color: var(--secondary);
+    font-size: 11px;
+}
+
+.transaction-detail-item strong {
+    color: var(--white);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* TOMBOL BAGIAN BAWAH POPUP */
+.transaction-modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.transaction-modal-actions form {
+    margin: 0;
+}
+
+/* Hover khusus tombol Tutup pada popup Detail */
+.transaction-modal-actions .cancel-btn {
+    transition: .2s ease;
+}
+
+.transaction-modal-actions .cancel-btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--white);
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 520px) {
+
+    .transaction-modal-content {
+        padding: 17px;
+    }
+
+    .transaction-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-modal-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .transaction-modal-actions form,
+    .transaction-modal-actions button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+
+<!-- =====================================
      JAVASCRIPT
 ===================================== -->
-
 <script>
 
 // =====================================
@@ -699,7 +1010,6 @@ if (sf) {
         maximumFractionDigits: 0
     });
 
-
     function calc() {
 
         const rate = Number(
@@ -716,14 +1026,12 @@ if (sf) {
             return;
         }
 
-
         const days = Math.floor(
             (
                 new Date(e.value + 'T00:00:00') -
                 new Date(s.value + 'T00:00:00')
             ) / 86400000
         ) + 1;
-
 
         if (days <= 0) {
 
@@ -735,17 +1043,13 @@ if (sf) {
             return;
         }
 
-
         out.textContent = rp(rate * days);
 
         det.textContent =
             days + ' hari × ' + rp(rate) + ' per hari';
-
     }
 
-
     r.addEventListener('change', calc);
-
 
     s.addEventListener('change', function() {
 
@@ -756,12 +1060,9 @@ if (sf) {
         }
 
         calc();
-
     });
 
-
     e.addEventListener('change', calc);
-
 }
 
 
@@ -783,10 +1084,72 @@ if (search) {
                 row.innerText.toLowerCase().includes(q) ? '' : 'none';
 
         });
-
     });
-
 }
+
+
+// =====================================
+// POPUP DETAIL TRANSAKSI
+// =====================================
+
+const detailModal = document.getElementById('detailModal');
+
+document.querySelectorAll('.detail-btn').forEach(button => {
+
+    button.addEventListener('click', function() {
+
+        const d = this.dataset;
+
+        document.getElementById('detailId').textContent = d.id;
+        document.getElementById('detailReservasi').textContent = d.reservasi;
+        document.getElementById('detailPelanggan').textContent = d.pelanggan;
+        document.getElementById('detailMobil').textContent = d.mobil;
+        document.getElementById('detailPlat').textContent = d.plat;
+        document.getElementById('detailMulai').textContent = d.mulai;
+        document.getElementById('detailSelesai').textContent = d.selesai;
+        document.getElementById('detailTotal').textContent = 'Rp ' + d.total;
+        document.getElementById('detailStatus').textContent = d.status.toUpperCase();
+
+        document.getElementById('detailDeleteId').value = d.id;
+
+        detailModal.classList.add('show');
+
+        document.body.style.overflow = 'hidden';
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+});
+
+
+// =====================================
+// TUTUP POPUP DETAIL
+// =====================================
+
+function closeTransactionDetail() {
+
+    detailModal?.classList.remove('show');
+
+    document.body.style.overflow = '';
+}
+
+document.getElementById('closeDetail')?.addEventListener(
+    'click',
+    closeTransactionDetail
+);
+
+document.getElementById('closeDetailBottom')?.addEventListener(
+    'click',
+    closeTransactionDetail
+);
+
+detailModal?.addEventListener('click', function(event) {
+
+    if (event.target === detailModal) {
+        closeTransactionDetail();
+    }
+});
 
 
 // =====================================
@@ -795,33 +1158,76 @@ if (search) {
 
 const deleteModal = document.getElementById('deleteModal');
 
-document.querySelectorAll('.delete-btn').forEach(button => {
+document.getElementById('deleteTransactionBtn')?.addEventListener(
+    'click',
+    function(event) {
 
-    button.addEventListener('click', function() {
+        event.preventDefault();
 
-        document.getElementById('deleteCarId').value =
-            this.dataset.id;
+        const id = document.getElementById('detailDeleteId').value;
+
+        const row = [...document.querySelectorAll('.detail-btn')].find(
+            button => button.dataset.id === id
+        );
+
+        if (!row) return;
 
         document.getElementById('deleteCarName').textContent =
-            this.dataset.merk;
+            row.dataset.pelanggan;
 
         document.getElementById('deleteCarPlate').textContent =
-            this.dataset.plat;
+            row.dataset.mobil + ' - ' + row.dataset.plat;
 
+        document.getElementById('confirmDelete').dataset.id = id;
+
+        closeTransactionDetail();
 
         deleteModal.classList.add('show');
 
         document.body.style.overflow = 'hidden';
 
-
-        // Memastikan ikon popup tampil
         if (window.lucide) {
             window.lucide.createIcons();
         }
+    }
+);
 
-    });
 
-});
+// =====================================
+// KONFIRMASI HAPUS TRANSAKSI
+// =====================================
+
+document.getElementById('confirmDelete')?.addEventListener(
+    'click',
+    function() {
+
+        const id = this.dataset.id;
+
+        if (!id) return;
+
+        const form = document.createElement('form');
+
+        form.method = 'POST';
+        form.action = 'transaksi.php';
+
+        const actionInput = document.createElement('input');
+        actionInput.type = 'hidden';
+        actionInput.name = 'action';
+        actionInput.value = 'delete';
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+
+        form.appendChild(actionInput);
+        form.appendChild(idInput);
+
+        document.body.appendChild(form);
+
+        form.submit();
+    }
+);
 
 
 // =====================================
@@ -833,25 +1239,18 @@ function hideTransactionDeleteModal() {
     deleteModal?.classList.remove('show');
 
     document.body.style.overflow = '';
-
 }
-
 
 document.getElementById('cancelDelete')?.addEventListener(
     'click',
     hideTransactionDeleteModal
 );
 
-
-// Klik area luar popup
 deleteModal?.addEventListener('click', function(event) {
 
     if (event.target === deleteModal) {
-
         hideTransactionDeleteModal();
-
     }
-
 });
 
 

@@ -1,933 +1,1935 @@
+/*
+ * FILE: style.css
+ * FUNGSI: Mengatur seluruh tampilan dan desain antarmuka website ONE RENT.
+ * DIGUNAKAN PADA: Dashboard dan halaman menu yang menggunakan stylesheet utama ini.
+ *
+ * PEMBAGIAN PENGGUNAAN:
+ * 1. Pengaturan tema, font, dan layout: seluruh halaman website.
+ * 2. Sidebar dan topbar: navigasi seluruh halaman.
+ * 3. Welcome, statistik, grafik, panel, dan tabel: MENU DASHBOARD.
+ * 4. Komponen data mobil dan popup: MENU DATA MOBIL.
+ * 5. Notifikasi: halaman yang menampilkan pesan berhasil atau gagal.
+ * 6. Pengaturan font global: seluruh halaman dan komponen website.
+ */
+
 /* STYLESHEET UTAMA ONE RENT: variabel tema, layout dashboard, komponen modul, modal, tabel, dan aturan responsif. */
 
+
+/* =========================================================
+   BAGIAN UMUM: VARIABEL TEMA WEBSITE
+   DIGUNAKAN PADA: SELURUH HALAMAN ONE RENT
+   Menyimpan warna utama yang digunakan berulang kali.
+========================================================= */
+
+/* Menentukan kumpulan variabel warna yang dapat digunakan pada seluruh CSS. */
 :root {
+    /* Menyimpan warna putih untuk teks dan elemen tertentu. */
     --white: #FFFFFF;
+    /* Menyimpan warna sekunder untuk ikon, teks tambahan, dan elemen pendukung. */
     --secondary: #676F9D;
+    /* Menyimpan warna latar belakang kartu dan panel. */
     --card: #424769;
+    /* Menyimpan warna utama navy untuk latar belakang dan navigasi. */
     --navy: #2D3250;
+    /* Menyimpan warna peach sebagai warna aksen utama website. */
     --peach: #F9B17A;
 
+    /* Menentukan warna latar belakang utama halaman. */
     --background: #2D3250;
+    /* Menentukan warna latar belakang sidebar. */
     --sidebar: #2D3250;
+    /* Menentukan warna teks utama website. */
     --text: #FFFFFF;
+    /* Menentukan warna teks tambahan atau teks yang tidak terlalu menonjol. */
     --muted: #A3A9C5;
+    /* Menentukan warna garis pembatas dengan tingkat transparansi tertentu. */
     --border: rgba(103, 111, 157, 0.35);
+    /* Menentukan warna utama yang digunakan pada elemen tertentu. */
     --primary: #F9B17A;
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: RESET CSS
+   DIGUNAKAN PADA: SELURUH HALAMAN ONE RENT
+   Mengatur ulang margin, padding, dan ukuran elemen.
+========================================================= */
+
+/* Memilih seluruh elemen HTML agar memiliki pengaturan dasar yang seragam. */
 * {
+    /* Menghilangkan jarak luar bawaan setiap elemen. */
     margin: 0;
+    /* Menghilangkan jarak dalam bawaan setiap elemen. */
     padding: 0;
+    /* Membuat ukuran elemen sudah termasuk padding dan border. */
     box-sizing: border-box;
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: TAMPILAN DASAR HALAMAN
+   DIGUNAKAN PADA: SELURUH HALAMAN ONE RENT
+========================================================= */
+
+/* Mengatur tampilan dasar seluruh halaman website. */
 body {
+    /* Menggunakan jenis huruf Outfit sebagai font utama. */
     font-family: 'Outfit', sans-serif;
+    /* Menggunakan warna background yang sudah disimpan pada variabel. */
     background: var(--background);
+    /* Menggunakan warna teks utama dari variabel tema. */
     color: var(--text);
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: CONTAINER UTAMA
+   DIGUNAKAN PADA: LAYOUT HALAMAN YANG MEMILIKI SIDEBAR
+   Mengatur susunan sidebar dan konten utama.
+========================================================= */
+
+/* Mengatur wadah utama yang menampung sidebar dan konten halaman. */
 .container {
+    /* Menyusun elemen di dalam container secara horizontal. */
     display: flex;
+    /* Membuat tinggi minimum container memenuhi tinggi layar. */
     min-height: 100vh;
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: SIDEBAR
+   DIGUNAKAN PADA: NAVIGASI SELURUH MENU ONE RENT
+   Mengatur tampilan panel navigasi di sisi kiri website.
+========================================================= */
+
 /* SIDEBAR */
+/* Mengatur tampilan utama sidebar di sisi kiri halaman. */
 .sidebar {
+    /* Menentukan lebar sidebar sebesar 250 piksel. */
     width: 250px;
+    /* Menggunakan warna sidebar dari variabel tema. */
     background: var(--sidebar);
+    /* Mengatur warna teks di dalam sidebar menjadi putih. */
     color: var(--white);
+    /* Memberikan jarak bagian dalam sidebar. */
     padding: 25px 18px;
+    /* Menggunakan flexbox untuk menyusun isi sidebar. */
     display: flex;
+    /* Menyusun isi sidebar dari atas ke bawah. */
     flex-direction: column;
+    /* Mencegah sidebar mengecil ketika ruang layout terbatas. */
     flex-shrink: 0;
+    /* Memberikan garis pembatas pada sisi kanan sidebar. */
     border-right: 1px solid var(--border);
 }
 
+/* Mengatur bagian logo dan nama brand ONE RENT pada sidebar. */
 .brand {
+    /* Menyusun ikon dan informasi brand menggunakan flexbox. */
     display: flex;
+    /* Menyelaraskan ikon dan teks secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antara ikon dan informasi brand. */
     gap: 12px;
+    /* Mengatur jarak bagian dalam elemen brand. */
     padding: 5px 8px 30px;
 }
 
+/* Mengatur ukuran dan warna ikon brand. */
 .brand-icon svg {
+    /* Menentukan lebar ikon brand sebesar 30 piksel. */
     width: 30px;
+    /* Menentukan tinggi ikon brand sebesar 30 piksel. */
     height: 30px;
+    /* Menggunakan warna peach untuk ikon brand. */
     color: var(--peach);
 }
 
+/* Mengatur tampilan nama brand ONE RENT. */
 .brand h2 {
+    /* Mengatur ukuran tulisan nama brand. */
     font-size: 15px;
+    /* Memberikan sedikit jarak antarhuruf. */
     letter-spacing: 0.5px;
+    /* Mengatur warna nama brand menjadi putih. */
     color: var(--white);
 }
 
+/* Mengatur teks tambahan di bawah nama brand. */
 .brand p {
+    /* Mengatur ukuran teks tambahan brand. */
     font-size: 11px;
+    /* Menggunakan warna sekunder untuk teks tambahan. */
     color: var(--secondary);
+    /* Memberikan jarak antara teks tambahan dan elemen di atasnya. */
     margin-top: 5px;
 }
 
+/* Mengatur judul kelompok menu pada sidebar. */
 .menu-title {
+    /* Mengatur ukuran tulisan judul kelompok menu. */
     font-size: 10px;
+    /* Menggunakan warna sekunder untuk judul kelompok menu. */
     color: var(--secondary);
+    /* Memberikan jarak antarhuruf pada judul kelompok menu. */
     letter-spacing: 1.2px;
+    /* Mengatur jarak luar di sekitar judul kelompok menu. */
     margin: 20px 10px 12px;
 }
 
+/* Mengatur susunan daftar menu pada sidebar. */
 .menu {
+    /* Menggunakan flexbox untuk menyusun daftar menu. */
     display: flex;
+    /* Menyusun setiap menu secara vertikal. */
     flex-direction: column;
+    /* Memberikan jarak antaritem menu. */
     gap: 7px;
 }
 
+/* Mengatur tampilan setiap tautan menu sidebar. */
 .menu-item {
+    /* Menghilangkan garis bawah bawaan tautan. */
     text-decoration: none;
+    /* Menggunakan warna teks sekunder untuk menu yang tidak aktif. */
     color: var(--muted);
+    /* Memberikan jarak bagian dalam setiap item menu. */
     padding: 13px 12px;
+    /* Membuat sudut item menu sedikit melengkung. */
     border-radius: 8px;
+    /* Menggunakan flexbox untuk menyusun ikon dan teks menu. */
     display: flex;
+    /* Menyelaraskan ikon dan teks secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antara ikon dan teks menu. */
     gap: 13px;
+    /* Mengatur ukuran tulisan menu. */
     font-size: 13px;
+    /* Memberikan transisi ketika tampilan menu berubah. */
     transition: 0.2s;
 }
 
+/* Mengatur ukuran ikon pada setiap menu sidebar. */
 .menu-item svg {
+    /* Menentukan lebar ikon menu. */
     width: 19px;
+    /* Menentukan tinggi ikon menu. */
     height: 19px;
+    /* Mengatur ketebalan garis ikon SVG. */
     stroke-width: 1.8;
+    /* Mencegah ikon mengecil ketika ruang item menu terbatas. */
     flex-shrink: 0;
 }
 
+/* Mengatur perubahan tampilan menu ketika kursor diarahkan ke menu. */
 .menu-item:hover {
+    /* Mengubah latar belakang menu menjadi warna kartu. */
     background: var(--card);
+    /* Mengubah warna teks menu menjadi putih. */
     color: var(--white);
 }
 
+/* Mengatur tampilan menu yang sedang aktif atau dipilih. */
 .menu-item.active {
+    /* Menggunakan warna peach sebagai latar belakang menu aktif. */
     background: var(--peach);
+    /* Mengubah warna teks menu aktif menjadi navy. */
     color: var(--navy);
+    /* Membuat tulisan menu aktif lebih tebal. */
     font-weight: 600;
 }
 
+/* Mengatur bagian bawah sidebar agar berada di bagian paling bawah. */
 .sidebar-bottom {
+    /* Mendorong bagian bawah sidebar ke posisi paling bawah. */
     margin-top: auto;
+    /* Memberikan jarak bagian dalam pada bagian atas elemen. */
     padding-top: 30px;
 }
 
+/* Mengatur informasi singkat akun admin pada sidebar. */
 .admin-mini {
+    /* Menyusun avatar dan informasi admin secara horizontal. */
     display: flex;
+    /* Menyelaraskan avatar dan teks admin secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antara avatar dan informasi admin. */
     gap: 10px;
+    /* Memberikan jarak bagian dalam elemen informasi admin. */
     padding: 12px 5px;
+    /* Memberikan garis pembatas pada bagian atas informasi admin. */
     border-top: 1px solid var(--border);
 }
 
+/* Mengatur nama admin yang ditampilkan pada sidebar. */
 .admin-mini strong {
+    /* Mengatur ukuran tulisan nama admin. */
     font-size: 12px;
+    /* Membuat nama admin tampil sebagai elemen blok. */
     display: block;
+    /* Mengatur warna nama admin menjadi putih. */
     color: var(--white);
 }
 
+/* Mengatur keterangan peran admin pada sidebar. */
 .admin-mini small {
+    /* Menggunakan warna sekunder untuk keterangan peran admin. */
     color: var(--secondary);
+    /* Mengatur ukuran tulisan keterangan peran admin. */
     font-size: 11px;
 }
 
+/* Mengatur tampilan lingkaran avatar admin. */
 .avatar {
+    /* Menentukan lebar avatar sebesar 36 piksel. */
     width: 36px;
+    /* Menentukan tinggi avatar sebesar 36 piksel. */
     height: 36px;
+    /* Membuat avatar berbentuk lingkaran. */
     border-radius: 50%;
+    /* Menggunakan warna peach sebagai latar belakang avatar. */
     background: var(--peach);
+    /* Menggunakan warna navy untuk tulisan avatar. */
     color: var(--navy);
+    /* Menggunakan flexbox untuk mengatur isi avatar. */
     display: flex;
+    /* Menempatkan isi avatar di tengah secara horizontal. */
     justify-content: center;
+    /* Menempatkan isi avatar di tengah secara vertikal. */
     align-items: center;
+    /* Membuat tulisan di dalam avatar menjadi lebih tebal. */
     font-weight: 600;
 }
 
+/* Mengatur tampilan tombol logout pada sidebar. */
 .logout {
+    /* Membuat lebar tombol memenuhi area sidebar. */
     width: 100%;
+    /* Memberikan garis pembatas pada tombol logout. */
     border: 1px solid var(--border);
+    /* Memberikan jarak bagian dalam tombol. */
     padding: 11px;
+    /* Membuat sudut tombol sedikit melengkung. */
     border-radius: 8px;
+    /* Menggunakan warna kartu sebagai latar belakang tombol. */
     background: var(--card);
+    /* Mengatur warna tulisan tombol menjadi putih. */
     color: var(--white);
+    /* Mengubah bentuk kursor menjadi tangan ketika diarahkan ke tombol. */
     cursor: pointer;
+    /* Menggunakan flexbox untuk menyusun ikon dan teks tombol. */
     display: flex;
+    /* Menyelaraskan ikon dan teks secara vertikal. */
     align-items: center;
+    /* Menempatkan isi tombol di tengah secara horizontal. */
     justify-content: center;
+    /* Memberikan jarak antara ikon dan teks tombol. */
     gap: 9px;
+    /* Menggunakan jenis huruf yang sama dengan elemen induknya. */
     font-family: inherit;
+    /* Mengatur ukuran tulisan tombol logout. */
     font-size: 12px;
+    /* Memberikan transisi ketika tampilan tombol berubah. */
     transition: 0.2s;
 }
 
+/* Mengatur perubahan tampilan tombol logout ketika kursor diarahkan ke tombol. */
 .logout:hover {
+    /* Mengubah latar belakang tombol menjadi peach. */
     background: var(--peach);
+    /* Mengubah warna teks tombol menjadi navy. */
     color: var(--navy);
 }
 
+/* Mengatur ukuran ikon pada tombol logout. */
 .logout svg {
+    /* Menentukan lebar ikon logout. */
     width: 17px;
+    /* Menentukan tinggi ikon logout. */
     height: 17px;
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: KONTEN UTAMA
+   DIGUNAKAN PADA: HALAMAN DASHBOARD DAN HALAMAN MENU LAIN
+========================================================= */
+
 /* MAIN CONTENT */
+/* Mengatur area utama yang berada di sebelah sidebar. */
 .main-content {
+    /* Membuat konten utama menggunakan sisa ruang yang tersedia. */
     flex: 1;
+    /* Mencegah konten utama melebar melebihi ruang yang tersedia. */
     min-width: 0;
 }
 
+/* Mengatur bagian header atas halaman yang berisi judul dan informasi halaman. */
 .topbar {
+    /* Menggunakan warna navy sebagai latar belakang topbar. */
     background: var(--navy);
+    /* Memberikan jarak bagian dalam topbar. */
     padding: 20px 30px;
+    /* Menggunakan flexbox untuk menyusun isi topbar. */
     display: flex;
+    /* Menyelaraskan elemen topbar secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antara bagian kiri dan kanan topbar. */
     justify-content: space-between;
+    /* Memberikan garis pembatas pada bagian bawah topbar. */
     border-bottom: 1px solid var(--border);
 }
 
+/* Mengatur judul halaman pada bagian topbar. */
 .topbar h2 {
+    /* Mengatur warna judul halaman menjadi putih. */
     color: var(--white);
+    /* Mengatur ukuran tulisan judul halaman. */
     font-size: 21px;
+    /* Mengatur ketebalan tulisan judul halaman. */
     font-weight: 600;
 }
 
+/* Mengatur teks penjelas di bawah judul halaman. */
 .topbar p {
+    /* Menggunakan warna teks sekunder untuk keterangan halaman. */
     color: var(--muted);
+    /* Mengatur ukuran teks keterangan halaman. */
     font-size: 12px;
+    /* Memberikan jarak di atas teks keterangan halaman. */
     margin-top: 5px;
 }
 
+/* Mengatur kelompok elemen di sisi kanan topbar. */
 .topbar-right {
+    /* Menyusun elemen di sisi kanan topbar menggunakan flexbox. */
     display: flex;
+    /* Menyelaraskan elemen secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antar elemen di sisi kanan topbar. */
     gap: 18px;
 }
 
+/* Mengatur tampilan tanggal pada topbar. */
 .date {
+    /* Menggunakan warna teks sekunder untuk tanggal. */
     color: var(--muted);
+    /* Mengatur ukuran tulisan tanggal. */
     font-size: 12px;
 }
 
+/* Mengatur tombol untuk membuka sidebar pada tampilan layar kecil. */
 .menu-toggle {
+    /* Menyembunyikan tombol menu pada tampilan layar normal. */
     display: none;
+    /* Menghilangkan garis pembatas tombol. */
     border: none;
+    /* Menggunakan warna peach sebagai latar belakang tombol. */
     background: var(--peach);
+    /* Memberikan jarak bagian dalam tombol. */
     padding: 8px 12px;
+    /* Membuat sudut tombol sedikit melengkung. */
     border-radius: 7px;
+    /* Menggunakan warna navy untuk tulisan atau ikon tombol. */
     color: var(--navy);
+    /* Mengubah kursor menjadi tangan ketika diarahkan ke tombol. */
     cursor: pointer;
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: AREA KONTEN HALAMAN
+   DIGUNAKAN PADA: DASHBOARD DAN SELURUH MENU
+========================================================= */
+
 /* CONTENT */
+/* Mengatur area tempat isi utama setiap halaman ditampilkan. */
 .content {
+    /* Memberikan jarak bagian dalam area konten. */
     padding: 28px 30px;
 }
 
+
+/* =========================================================
+   MENU DASHBOARD
+   BAGIAN: KARTU SAMBUTAN
+   Mengatur tampilan informasi sambutan pada dashboard.
+========================================================= */
+
 /* WELCOME */
+/* Mengatur tampilan kartu sambutan pada menu Dashboard. */
 .welcome {
+    /* Menggunakan warna kartu sebagai latar belakang sambutan. */
     background: var(--card);
+    /* Memberikan garis pembatas pada kartu sambutan. */
     border: 1px solid var(--border);
+    /* Membuat sudut kartu sambutan sedikit melengkung. */
     border-radius: 12px;
+    /* Memberikan jarak bagian dalam kartu sambutan. */
     padding: 25px;
+    /* Menggunakan flexbox untuk menyusun teks dan ikon sambutan. */
     display: flex;
+    /* Memberikan jarak antara bagian teks dan ikon. */
     justify-content: space-between;
+    /* Menyelaraskan teks dan ikon secara vertikal. */
     align-items: center;
+    /* Memberikan jarak di bawah kartu sambutan. */
     margin-bottom: 25px;
 }
 
+/* Mengatur judul pada kartu sambutan dashboard. */
 .welcome h2 {
+    /* Mengatur warna judul sambutan menjadi putih. */
     color: var(--white);
+    /* Mengatur ukuran tulisan judul sambutan. */
     font-size: 20px;
+    /* Mengatur ketebalan tulisan judul sambutan. */
     font-weight: 600;
 }
 
+/* Mengatur teks penjelas pada kartu sambutan dashboard. */
 .welcome p {
+    /* Mengatur ukuran tulisan penjelas sambutan. */
     font-size: 12px;
+    /* Menggunakan warna sekunder untuk tulisan penjelas. */
     color: var(--muted);
+    /* Memberikan jarak di atas tulisan penjelas. */
     margin-top: 8px;
 }
 
+/* Mengatur ikon pada kartu sambutan dashboard. */
 .welcome-icon svg {
+    /* Menentukan lebar ikon sambutan. */
     width: 42px;
+    /* Menentukan tinggi ikon sambutan. */
     height: 42px;
+    /* Menggunakan warna peach untuk ikon sambutan. */
     color: var(--peach);
+    /* Mengatur ketebalan garis ikon SVG. */
     stroke-width: 1.5;
 }
 
+
+/* =========================================================
+   MENU DASHBOARD
+   BAGIAN: KARTU STATISTIK
+   Mengatur tampilan ringkasan jumlah data pada dashboard.
+========================================================= */
+
 /* STATISTICS */
+/* Mengatur susunan seluruh kartu statistik pada dashboard. */
 .stats-grid {
+    /* Menggunakan CSS Grid untuk menyusun kartu statistik. */
     display: grid;
+    /* Membuat empat kolom dengan lebar yang sama. */
     grid-template-columns: repeat(4, 1fr);
+    /* Memberikan jarak antar kartu statistik. */
     gap: 17px;
+    /* Memberikan jarak di bawah kelompok kartu statistik. */
     margin-bottom: 25px;
 }
 
+/* Mengatur tampilan setiap kartu statistik. */
 .stat-card {
+    /* Menggunakan warna kartu sebagai latar belakang statistik. */
     background: var(--card);
+    /* Memberikan garis pembatas pada kartu statistik. */
     border: 1px solid var(--border);
+    /* Memberikan jarak bagian dalam kartu statistik. */
     padding: 20px;
+    /* Membuat sudut kartu statistik sedikit melengkung. */
     border-radius: 11px;
+    /* Menggunakan flexbox untuk menyusun informasi dan ikon. */
     display: flex;
+    /* Memberikan jarak antara informasi statistik dan ikon. */
     justify-content: space-between;
+    /* Menyelaraskan informasi dan ikon secara vertikal. */
     align-items: center;
 }
 
+/* Mengatur bagian informasi di dalam kartu statistik. */
 .stat-info p {
+    /* Mengatur ukuran teks keterangan statistik. */
     font-size: 12px;
+    /* Menggunakan warna sekunder untuk teks keterangan. */
     color: var(--muted);
 }
 
+/* Mengatur angka utama pada kartu statistik. */
 .stat-info h2 {
+    /* Mengatur ukuran angka statistik. */
     font-size: 27px;
+    /* Menggunakan warna putih untuk angka statistik. */
     color: var(--white);
+    /* Mengatur jarak luar di sekitar angka statistik. */
     margin: 9px 0 5px;
+    /* Mengatur ketebalan angka statistik. */
     font-weight: 600;
 }
 
+/* Mengatur teks tambahan pada kartu statistik. */
 .stat-info small {
+    /* Mengatur ukuran teks tambahan statistik. */
     font-size: 10px;
+    /* Menggunakan warna sekunder untuk teks tambahan. */
     color: var(--secondary);
 }
 
+/* Mengatur kotak tempat ikon statistik ditampilkan. */
 .stat-icon {
+    /* Menentukan lebar kotak ikon statistik. */
     width: 43px;
+    /* Menentukan tinggi kotak ikon statistik. */
     height: 43px;
+    /* Membuat sudut kotak ikon sedikit melengkung. */
     border-radius: 10px;
+    /* Menggunakan warna navy sebagai latar belakang kotak ikon. */
     background: var(--navy);
+    /* Menggunakan flexbox untuk mengatur posisi ikon. */
     display: flex;
+    /* Menempatkan ikon di tengah secara horizontal. */
     justify-content: center;
+    /* Menempatkan ikon di tengah secara vertikal. */
     align-items: center;
 }
 
+/* Mengatur ukuran ikon di dalam kartu statistik. */
 .stat-icon svg {
+    /* Menentukan lebar ikon statistik. */
     width: 21px;
+    /* Menentukan tinggi ikon statistik. */
     height: 21px;
+    /* Mengatur ketebalan garis ikon SVG. */
     stroke-width: 1.8;
 }
 
+/* Mengatur warna ikon pada variasi kartu statistik. */
 .stat-icon.blue,
 .stat-icon.navy,
 .stat-icon.orange,
 .stat-icon.light {
+    /* Menggunakan warna peach untuk seluruh variasi ikon statistik. */
     color: var(--peach);
 }
 
+
+/* =========================================================
+   MENU DASHBOARD
+   BAGIAN: PANEL INFORMASI
+   Mengatur susunan panel yang berisi grafik dan informasi.
+========================================================= */
+
 /* PANELS */
+/* Mengatur susunan panel informasi pada dashboard. */
 .section-grid {
+    /* Menggunakan CSS Grid untuk membagi area panel. */
     display: grid;
+    /* Membuat kolom pertama lebih lebar daripada kolom kedua. */
     grid-template-columns: 1.5fr 1fr;
+    /* Memberikan jarak antar panel. */
     gap: 18px;
+    /* Memberikan jarak di bawah kelompok panel. */
     margin-bottom: 22px;
 }
 
+/* Mengatur tampilan dasar setiap panel dashboard. */
 .panel {
+    /* Menggunakan warna kartu sebagai latar belakang panel. */
     background: var(--card);
+    /* Memberikan garis pembatas pada panel. */
     border: 1px solid var(--border);
+    /* Membuat sudut panel sedikit melengkung. */
     border-radius: 11px;
+    /* Memberikan jarak bagian dalam panel. */
     padding: 22px;
+    /* Mencegah isi panel melebar melebihi ruang yang tersedia. */
     min-width: 0;
 }
 
+/* Mengatur susunan judul dan informasi pada bagian atas panel. */
 .panel-header {
+    /* Menyusun judul dan informasi panel menggunakan flexbox. */
     display: flex;
+    /* Memberikan jarak antara bagian kiri dan kanan header panel. */
     justify-content: space-between;
+    /* Menyelaraskan elemen header panel secara vertikal. */
     align-items: center;
+    /* Memberikan jarak minimum antar elemen header. */
     gap: 10px;
+    /* Memberikan jarak di bawah header panel. */
     margin-bottom: 22px;
 }
 
+/* Mengatur judul panel dashboard. */
 .panel-header h3 {
+    /* Mengatur ukuran tulisan judul panel. */
     font-size: 14px;
+    /* Menggunakan warna putih untuk judul panel. */
     color: var(--white);
+    /* Mengatur ketebalan tulisan judul panel. */
     font-weight: 600;
 }
 
+/* Mengatur teks penjelas pada bagian header panel. */
 .panel-header p {
+    /* Mengatur ukuran teks penjelas panel. */
     font-size: 11px;
+    /* Menggunakan warna sekunder untuk teks penjelas. */
     color: var(--muted);
+    /* Memberikan jarak di atas teks penjelas. */
     margin-top: 6px;
 }
 
+/* Mengatur label kecil yang digunakan pada panel dashboard. */
 .label {
+    /* Menggunakan warna navy sebagai latar belakang label. */
     background: var(--navy);
+    /* Menggunakan warna peach untuk tulisan label. */
     color: var(--peach);
+    /* Memberikan jarak bagian dalam label. */
     padding: 7px 10px;
+    /* Membuat sudut label sedikit melengkung. */
     border-radius: 6px;
+    /* Mengatur ukuran tulisan label. */
     font-size: 10px;
 }
 
+
+/* =========================================================
+   MENU DASHBOARD
+   BAGIAN: GRAFIK
+   Mengatur tampilan grafik berbentuk batang.
+========================================================= */
+
 /* CHART */
+/* Mengatur area utama tempat grafik dashboard ditampilkan. */
 .chart {
+    /* Menentukan tinggi area grafik sebesar 190 piksel. */
     height: 190px;
+    /* Memberikan jarak bagian dalam pada sisi atas grafik. */
     padding-top: 15px;
 }
 
+/* Mengatur area yang menampung seluruh batang grafik. */
 .chart-bars {
+    /* Membuat area batang memenuhi tinggi elemen induknya. */
     height: 100%;
+    /* Menggunakan flexbox untuk menyusun batang grafik. */
     display: flex;
+    /* Menempatkan batang grafik sejajar pada bagian bawah. */
     align-items: end;
+    /* Membagi jarak antar batang secara merata. */
     justify-content: space-around;
+    /* Memberikan garis pembatas pada bagian bawah grafik. */
     border-bottom: 1px solid var(--border);
+    /* Membuat garis bantu horizontal pada latar belakang grafik. */
     background: repeating-linear-gradient(
+        /* Mengatur arah pengulangan garis dari atas ke bawah. */
         to bottom,
+        /* Menentukan bagian awal area transparan. */
         transparent 0px,
+        /* Mempertahankan area transparan hingga 45 piksel. */
         transparent 45px,
+        /* Membuat garis bantu tipis pada posisi 46 piksel. */
         rgba(103, 111, 157, 0.2) 46px
     );
 }
 
+/* Mengatur kelompok batang dan label pada grafik. */
 .bar-group {
+    /* Membuat setiap kelompok batang memenuhi tinggi area grafik. */
     height: 100%;
+    /* Menggunakan flexbox untuk menyusun batang dan label. */
     display: flex;
+    /* Menyusun batang dan label secara vertikal. */
     flex-direction: column;
+    /* Menempatkan batang pada bagian bawah kelompok. */
     justify-content: end;
+    /* Menyelaraskan batang dan label secara horizontal. */
     align-items: center;
+    /* Memberikan jarak antara batang dan label. */
     gap: 8px;
+    /* Menentukan lebar setiap kelompok batang. */
     width: 35px;
 }
 
+/* Mengatur bentuk dan warna dasar batang grafik. */
 .bar {
+    /* Menentukan lebar setiap batang grafik. */
     width: 25px;
+    /* Menggunakan warna sekunder sebagai warna dasar batang. */
     background: var(--secondary);
+    /* Membuat sudut atas batang melengkung. */
     border-radius: 5px 5px 0 0;
 }
 
+/* Memberikan warna berbeda pada batang grafik dengan urutan genap. */
 .bar-group:nth-child(2n) .bar {
+    /* Menggunakan warna peach untuk batang pada urutan genap. */
     background: var(--peach);
 }
 
+/* Mengatur tampilan label pada bagian bawah grafik. */
 .bar-group small {
+    /* Mengatur ukuran tulisan label grafik. */
     font-size: 10px;
+    /* Menggunakan warna sekunder untuk label grafik. */
     color: var(--muted);
+    /* Mengatur posisi label dengan margin bawah negatif. */
     margin-bottom: -20px;
 }
 
+
+/* =========================================================
+   MENU DASHBOARD
+   BAGIAN: RINGKASAN STATUS MOBIL
+   Mengatur tampilan jumlah mobil berdasarkan statusnya.
+========================================================= */
+
 /* STATUS MOBIL */
+/* Mengatur susunan daftar ringkasan status mobil. */
 .status-list {
+    /* Menggunakan flexbox untuk menyusun daftar status. */
     display: flex;
+    /* Menyusun setiap informasi status secara vertikal. */
     flex-direction: column;
+    /* Memberikan jarak antar informasi status mobil. */
     gap: 23px;
+    /* Memberikan jarak bagian dalam pada sisi atas dan bawah daftar. */
     padding: 15px 0;
 }
 
+/* Mengatur susunan informasi setiap status mobil. */
 .status-item {
+    /* Menyusun penanda, teks, dan jumlah status menggunakan flexbox. */
     display: flex;
+    /* Menyelaraskan seluruh elemen status secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antara penanda dan teks status. */
     gap: 10px;
+    /* Mengatur ukuran tulisan status mobil. */
     font-size: 12px;
+    /* Menggunakan warna putih untuk teks status. */
     color: var(--white);
 }
 
+/* Mengatur angka jumlah mobil pada setiap status. */
 .status-item strong {
+    /* Mendorong angka jumlah ke sisi kanan informasi status. */
     margin-left: auto;
+    /* Menggunakan warna putih untuk angka jumlah mobil. */
     color: var(--white);
+    /* Mengatur ukuran angka jumlah mobil. */
     font-size: 15px;
 }
 
+/* Mengatur bentuk lingkaran penanda status mobil. */
 .dot {
+    /* Menentukan lebar lingkaran penanda status. */
     width: 10px;
+    /* Menentukan tinggi lingkaran penanda status. */
     height: 10px;
+    /* Membuat penanda status berbentuk lingkaran. */
     border-radius: 50%;
 }
 
+/* Memberikan warna penanda untuk mobil yang tersedia. */
 .available {
+    /* Menggunakan warna peach untuk penanda mobil tersedia. */
     background: var(--peach);
 }
 
+/* Memberikan warna penanda untuk mobil yang sedang disewa. */
 .rented {
+    /* Menggunakan warna sekunder untuk penanda mobil disewa. */
     background: var(--secondary);
 }
 
+/* Memberikan warna penanda untuk mobil dalam perawatan. */
 .maintenance {
+    /* Menggunakan warna putih untuk penanda mobil dalam perawatan. */
     background: var(--white);
 }
 
+
+/* =========================================================
+   MENU DASHBOARD
+   BAGIAN: TABEL DATA
+   Mengatur tampilan tabel yang digunakan pada dashboard.
+========================================================= */
+
 /* TABLE */
+/* Mengatur panel yang membungkus tabel pada dashboard. */
 .table-panel {
+    /* Memberikan jarak di bawah panel tabel. */
     margin-bottom: 25px;
 }
 
+/* Mengatur tautan untuk melihat seluruh data. */
 .view-all {
+    /* Menggunakan warna peach untuk tautan lihat semua. */
     color: var(--peach);
+    /* Mengatur ukuran tulisan tautan. */
     font-size: 11px;
+    /* Menghilangkan garis bawah bawaan tautan. */
     text-decoration: none;
 }
 
+/* Memberikan garis bawah ketika tautan diarahkan kursor. */
 .view-all:hover {
+    /* Menampilkan garis bawah ketika tautan diarahkan kursor. */
     text-decoration: underline;
 }
 
+/* Mengatur pembungkus tabel agar dapat digulir secara horizontal. */
 .table-wrapper {
+    /* Menampilkan scroll horizontal ketika isi tabel melebihi lebar pembungkus. */
     overflow-x: auto;
 }
 
+/* Mengatur ukuran dan susunan dasar tabel. */
 table {
+    /* Membuat tabel memenuhi lebar elemen pembungkusnya. */
     width: 100%;
+    /* Menggabungkan garis pembatas antarsel tabel. */
     border-collapse: collapse;
+    /* Menentukan lebar minimum tabel agar kolom tidak terlalu sempit. */
     min-width: 550px;
 }
 
+/* Mengatur tampilan judul kolom tabel. */
 th {
+    /* Meratakan tulisan judul kolom ke sisi kiri. */
     text-align: left;
+    /* Memberikan jarak bagian dalam sel judul kolom. */
     padding: 13px 12px;
+    /* Menggunakan warna navy sebagai latar belakang judul kolom. */
     background: var(--navy);
+    /* Menggunakan warna sekunder untuk tulisan judul kolom. */
     color: var(--secondary);
+    /* Mengatur ukuran tulisan judul kolom. */
     font-size: 11px;
+    /* Mengatur ketebalan tulisan judul kolom. */
     font-weight: 600;
 }
 
+/* Mengatur tampilan isi setiap sel tabel. */
 td {
+    /* Memberikan jarak bagian dalam setiap sel tabel. */
     padding: 16px 12px;
+    /* Memberikan garis pembatas pada bagian bawah setiap sel. */
     border-bottom: 1px solid var(--border);
+    /* Menggunakan warna putih untuk isi tabel. */
     color: var(--white);
+    /* Mengatur ukuran tulisan isi tabel. */
     font-size: 11px;
+    /* Mencegah tulisan dalam sel berpindah ke baris berikutnya. */
     white-space: nowrap;
 }
 
+/* Mengatur bentuk label status pada tabel. */
 .status {
+    /* Memberikan jarak bagian dalam label status. */
     padding: 6px 10px;
+    /* Membuat label status berbentuk kapsul. */
     border-radius: 20px;
+    /* Mengatur ukuran tulisan label status. */
     font-size: 10px;
 }
 
+/* Mengatur tampilan status berhasil atau selesai. */
 .success {
+    /* Menggunakan latar belakang hijau transparan untuk status berhasil. */
     background: rgba(85, 184, 137, 0.15);
+    /* Menggunakan warna hijau untuk tulisan status berhasil. */
     color: #55B889;
+    /* Memberikan garis pembatas hijau transparan. */
     border: 1px solid rgba(85, 184, 137, 0.25);
 }
 
+/* Mengatur tampilan status peringatan. */
 .warning {
+    /* Menggunakan latar belakang sekunder transparan untuk status peringatan. */
     background: rgba(103, 111, 157, 0.25);
+    /* Menggunakan warna putih untuk tulisan status peringatan. */
     color: var(--white);
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: FOOTER
+   DIGUNAKAN PADA: HALAMAN YANG MENAMPILKAN FOOTER
+========================================================= */
+
 /* FOOTER */
+/* Mengatur tampilan bagian footer halaman. */
 footer {
+    /* Menempatkan tulisan footer di tengah. */
     text-align: center;
+    /* Mengatur ukuran tulisan footer. */
     font-size: 10px;
+    /* Menggunakan warna sekunder untuk tulisan footer. */
     color: var(--secondary);
+    /* Memberikan jarak bagian dalam footer. */
     padding: 15px;
 }
+/* =========================================================
+   BAGIAN UMUM: RESPONSIVE LAYOUT
+   DIGUNAKAN PADA: DASHBOARD DAN HALAMAN YANG MENGGUNAKAN LAYOUT INI
+   Mengatur tampilan ketika ukuran layar berubah.
+========================================================= */
 
-/* RESPONSIVE */
+/* Mengatur tampilan dashboard pada layar dengan lebar maksimal 1050px. */
 @media (max-width: 1050px) {
+    /* Mengubah susunan kartu statistik menjadi dua kolom. */
     .stats-grid {
+        /* Membagi area kartu statistik menjadi dua kolom dengan lebar sama. */
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/* Mengatur tampilan sidebar dan konten pada layar tablet atau ponsel. */
 @media (max-width: 768px) {
+    /* Mengubah posisi sidebar agar dapat ditampilkan sebagai panel geser. */
     .sidebar {
+        /* Menempatkan sidebar secara tetap terhadap layar. */
         position: fixed;
+        /* Menempelkan sidebar pada bagian atas layar. */
         top: 0;
+        /* Menempelkan sidebar pada bagian bawah layar. */
         bottom: 0;
+        /* Menempatkan sidebar di sisi kiri layar. */
         left: 0;
+        /* Mengatur urutan tumpukan sidebar agar berada di atas konten. */
         z-index: 100;
+        /* Menyembunyikan sidebar ke arah kiri layar pada kondisi awal. */
         transform: translateX(-100%);
+        /* Memberikan animasi halus ketika posisi sidebar berubah. */
         transition: 0.3s;
+        /* Mengaktifkan scroll vertikal jika isi sidebar melebihi tinggi layar. */
         overflow-y: auto;
     }
 
+    /* Menampilkan sidebar ketika class show ditambahkan. */
     .sidebar.show {
+        /* Mengembalikan sidebar ke posisi normal pada layar. */
         transform: translateX(0);
     }
 
+    /* Menampilkan tombol pembuka sidebar pada layar kecil. */
     .menu-toggle {
+        /* Menampilkan tombol menu menggunakan flexbox. */
         display: flex;
+        /* Menyelaraskan isi tombol secara vertikal. */
         align-items: center;
+        /* Menempatkan isi tombol di tengah secara horizontal. */
         justify-content: center;
     }
 
+    /* Menyesuaikan jarak dan padding topbar pada layar kecil. */
     .topbar {
+        /* Memberikan jarak antara elemen di dalam topbar. */
         gap: 12px;
+        /* Mengurangi jarak bagian dalam topbar. */
         padding: 16px;
     }
 
+    /* Mengatur area judul halaman agar dapat menyesuaikan ruang. */
     .page-heading {
+        /* Membuat bagian judul menggunakan ruang yang tersedia. */
         flex: 1;
     }
 
+    /* Menyesuaikan ukuran judul halaman. */
     .topbar h2 {
+        /* Mengatur ukuran judul halaman pada layar kecil. */
         font-size: 17px;
     }
 
+    /* Menyembunyikan tanggal pada layar kecil. */
     .date {
+        /* Tidak menampilkan elemen tanggal pada layar kecil. */
         display: none;
     }
 
+    /* Mengurangi padding konten halaman pada layar kecil. */
     .content {
+        /* Mengatur jarak bagian dalam konten untuk layar kecil. */
         padding: 18px 15px;
     }
 
+    /* Menyusun panel dashboard menjadi satu kolom. */
     .section-grid {
+        /* Mengubah panel dashboard menjadi satu kolom. */
         grid-template-columns: 1fr;
     }
 
+    /* Menyesuaikan padding kartu sambutan. */
     .welcome {
+        /* Mengurangi jarak bagian dalam kartu sambutan. */
         padding: 18px;
     }
 
+    /* Menyesuaikan ukuran judul kartu sambutan. */
     .welcome h2 {
+        /* Mengatur ukuran judul sambutan pada layar kecil. */
         font-size: 16px;
     }
 
+    /* Menyesuaikan ukuran ikon kartu sambutan. */
     .welcome-icon svg {
+        /* Mengurangi lebar ikon sambutan. */
         width: 30px;
+        /* Mengurangi tinggi ikon sambutan. */
         height: 30px;
     }
 }
 
+/* Mengatur tampilan dashboard pada layar ponsel yang lebih kecil. */
 @media (max-width: 450px) {
+    /* Menyusun kartu statistik menjadi satu kolom. */
     .stats-grid {
+        /* Membuat satu kolom kartu statistik dengan lebar penuh. */
         grid-template-columns: 1fr;
     }
 
+    /* Mengurangi jarak bagian dalam setiap kartu statistik. */
     .stat-card {
+        /* Mengatur padding kartu statistik pada layar kecil. */
         padding: 17px;
     }
 
+    /* Mengurangi jarak bagian dalam topbar pada layar ponsel. */
     .topbar {
+        /* Menyesuaikan padding topbar untuk layar yang lebih sempit. */
         padding: 14px;
     }
 
+    /* Mengurangi ukuran avatar admin pada layar ponsel. */
     .avatar {
+        /* Mengatur lebar avatar menjadi 32 piksel. */
         width: 32px;
+        /* Mengatur tinggi avatar menjadi 32 piksel. */
         height: 32px;
     }
 
+    /* Mengurangi jarak bagian dalam panel dashboard pada layar ponsel. */
     .panel {
+        /* Mengatur padding panel untuk layar kecil. */
         padding: 17px;
     }
 }
 
+
+/* =========================================================
+   BAGIAN UMUM: PENGATURAN TIPOGRAFI
+   DIGUNAKAN PADA: SELURUH HALAMAN ONE RENT
+   Menyesuaikan jenis huruf, ukuran, ketebalan, dan jarak teks.
+========================================================= */
 
 /* OVERRIDE TIPOGRAFI: penyelarasan ukuran dan warna teks pada tema ONE RENT. */
 /* TYPOGRAPHY - ONE RENT */
 
+/* Mengatur jenis dan ketebalan huruf dasar website. */
 body {
+    /* Menggunakan jenis huruf Outfit sebagai font utama halaman. */
     font-family: 'Outfit', sans-serif;
+    /* Mengatur ketebalan huruf normal pada halaman. */
     font-weight: 400;
+    /* Memberikan sedikit jarak antarhuruf pada teks. */
     letter-spacing: 0.1px;
 }
 
+
+/* BAGIAN SIDEBAR: PENYESUAIAN TIPOGRAFI BRAND */
+
 /* BRAND */
+/* Menyesuaikan ukuran dan gaya tulisan nama brand ONE RENT. */
 .brand h2 {
+    /* Mengatur ukuran tulisan nama brand. */
     font-size: 17px;
+    /* Membuat tulisan brand lebih tebal. */
     font-weight: 800;
+    /* Memberikan jarak antarhuruf nama brand. */
     letter-spacing: 1.3px;
 }
 
+/* Menyesuaikan tampilan teks tambahan pada brand. */
 .brand p {
+    /* Mengatur ukuran tulisan tambahan brand. */
     font-size: 9px;
+    /* Mengatur ketebalan tulisan tambahan brand. */
     font-weight: 500;
+    /* Memberikan jarak antarhuruf tulisan tambahan. */
     letter-spacing: 1.1px;
 }
 
+
+/* BAGIAN SIDEBAR: PENYESUAIAN TIPOGRAFI MENU */
+
 /* SIDEBAR */
+/* Menyesuaikan tampilan tulisan judul kelompok menu. */
 .menu-title {
+    /* Membuat tulisan judul kelompok menu lebih tebal. */
     font-weight: 600;
+    /* Menambah jarak antarhuruf judul kelompok menu. */
     letter-spacing: 1.5px;
 }
 
+/* Menyesuaikan ketebalan tulisan setiap menu sidebar. */
 .menu-item {
+    /* Mengatur ketebalan tulisan menu yang tidak aktif. */
     font-weight: 500;
+    /* Memberikan sedikit jarak antarhuruf menu. */
     letter-spacing: 0.1px;
 }
 
+/* Menyesuaikan ketebalan tulisan menu yang sedang aktif. */
 .menu-item.active {
+    /* Membuat tulisan menu aktif lebih tebal. */
     font-weight: 600;
 }
+
+
+/* BAGIAN UMUM: PENYESUAIAN TIPOGRAFI TOPBAR */
 
 /* TOPBAR */
+/* Menyesuaikan ukuran dan gaya judul halaman pada topbar. */
 .topbar h2 {
+    /* Mengatur ukuran judul halaman menjadi 23 piksel. */
     font-size: 23px;
+    /* Mengatur ketebalan judul halaman. */
     font-weight: 600;
+    /* Mengurangi jarak antarhuruf judul halaman. */
     letter-spacing: -0.5px;
 }
 
+/* Menyesuaikan ketebalan teks keterangan pada topbar. */
 .topbar p {
+    /* Menggunakan ketebalan huruf normal pada teks keterangan. */
     font-weight: 400;
 }
+
+
+/* MENU DASHBOARD: PENYESUAIAN TIPOGRAFI KARTU SAMBUTAN */
 
 /* WELCOME */
+/* Menyesuaikan ukuran dan gaya judul kartu sambutan dashboard. */
 .welcome h2 {
+    /* Mengatur ukuran judul sambutan menjadi 22 piksel. */
     font-size: 22px;
+    /* Mengatur ketebalan judul sambutan. */
     font-weight: 600;
+    /* Mengurangi jarak antarhuruf judul sambutan. */
     letter-spacing: -0.5px;
 }
 
+/* Menyesuaikan ketebalan teks penjelas kartu sambutan. */
 .welcome p {
+    /* Menggunakan ketebalan huruf normal pada teks penjelas. */
     font-weight: 400;
 }
 
+
+/* MENU DASHBOARD: PENYESUAIAN TIPOGRAFI KARTU STATISTIK */
+
 /* STATISTICS */
+/* Menyesuaikan ketebalan teks keterangan kartu statistik. */
 .stat-info p {
+    /* Membuat teks keterangan statistik sedikit lebih tebal. */
     font-weight: 500;
 }
 
+/* Menyesuaikan ukuran dan tampilan angka statistik dashboard. */
 .stat-info h2 {
+    /* Mengatur ukuran angka statistik menjadi 30 piksel. */
     font-size: 30px;
+    /* Membuat angka statistik lebih tebal. */
     font-weight: 700;
+    /* Mengurangi jarak antarhuruf angka statistik. */
     letter-spacing: -1px;
+    /* Menggunakan tampilan angka tabular agar lebar setiap angka konsisten. */
     font-variant-numeric: tabular-nums;
 }
 
+/* Menyesuaikan ketebalan teks tambahan kartu statistik. */
 .stat-info small {
+    /* Menggunakan ketebalan huruf normal pada teks tambahan. */
     font-weight: 400;
 }
 
+
+/* MENU DASHBOARD: PENYESUAIAN TIPOGRAFI PANEL */
+
 /* PANEL */
+/* Menyesuaikan ukuran dan ketebalan judul panel dashboard. */
 .panel-header h3 {
+    /* Mengatur ukuran judul panel menjadi 15 piksel. */
     font-size: 15px;
+    /* Mengatur ketebalan judul panel. */
     font-weight: 600;
+    /* Mengurangi sedikit jarak antarhuruf judul panel. */
     letter-spacing: -0.2px;
 }
 
+/* Menyesuaikan ketebalan teks penjelas pada panel dashboard. */
 .panel-header p {
+    /* Menggunakan ketebalan huruf normal pada teks penjelas. */
     font-weight: 400;
 }
 
+/* Menyesuaikan ketebalan tulisan pada label panel dashboard. */
 .label {
+    /* Membuat tulisan label panel menjadi lebih tebal. */
     font-weight: 600;
+    /* Memberikan sedikit jarak antarhuruf label. */
     letter-spacing: 0.4px;
 }
 
+
+/* MENU DASHBOARD: PENYESUAIAN TIPOGRAFI STATUS */
+
 /* STATUS */
+/* Menyesuaikan ketebalan tulisan informasi status mobil. */
 .status-item {
+    /* Menggunakan ketebalan huruf normal pada informasi status. */
     font-weight: 400;
 }
 
+/* Menyesuaikan ketebalan angka jumlah pada informasi status mobil. */
 .status-item strong {
+    /* Membuat angka jumlah status menjadi lebih tebal. */
     font-weight: 600;
 }
 
+
+/* MENU DASHBOARD: PENYESUAIAN TIPOGRAFI TABEL */
+
 /* TABLE */
+/* Menyesuaikan ketebalan dan jarak tulisan judul kolom tabel. */
 th {
+    /* Membuat tulisan judul kolom menjadi lebih tebal. */
     font-weight: 600;
+    /* Memberikan sedikit jarak antarhuruf judul kolom. */
     letter-spacing: 0.3px;
 }
 
+/* Menyesuaikan ketebalan tulisan isi tabel. */
 td {
+    /* Menggunakan ketebalan huruf normal pada isi tabel. */
     font-weight: 400;
 }
 
+/* Menyesuaikan ketebalan tulisan label status pada tabel. */
 .status {
+    /* Membuat tulisan label status menjadi lebih tebal. */
     font-weight: 600;
 }
 
+/* Menyesuaikan ketebalan tulisan tautan lihat semua. */
 .view-all {
+    /* Membuat tulisan tautan menjadi lebih tebal. */
     font-weight: 600;
 }
+
+
+/* BAGIAN UMUM: PENYESUAIAN TIPOGRAFI FOOTER */
 
 /* FOOTER */
+/* Mengatur ketebalan tulisan pada footer halaman. */
 footer {
+    /* Menggunakan ketebalan huruf normal pada footer. */
     font-weight: 400;
 }
 
+
+/* BAGIAN UMUM: RESPONSIVE TIPOGRAFI */
+
 /* RESPONSIVE */
+/* Menyesuaikan ukuran tulisan pada layar tablet dan ponsel. */
 @media (max-width: 768px) {
+    /* Mengatur ukuran judul topbar pada layar kecil. */
     .topbar h2 {
+        /* Mengatur ukuran judul topbar menjadi 19 piksel. */
         font-size: 19px;
     }
 
+    /* Mengatur ukuran judul kartu sambutan pada layar kecil. */
     .welcome h2 {
+        /* Mengatur ukuran judul sambutan menjadi 18 piksel. */
         font-size: 18px;
     }
 }
 
 
+/* =========================================================
+   BAGIAN KOMPONEN TAMBAHAN
+   DIGUNAKAN PADA: HALAMAN MODUL YANG MEMILIKI KOMPONEN TERKAIT
+========================================================= */
+
 /* BAGIAN KOMPONEN TAMBAHAN: aturan khusus halaman/modul yang melengkapi gaya dashboard di atas. */
+
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: JUDUL HALAMAN DAN TOMBOL TAMBAH
+========================================================= */
+
 /* =========================
    DATA MOBIL - ONE RENT
 ========================= */
+
+/* Mengatur susunan judul halaman dan tombol tambah mobil. */
 .data-intro {
+    /* Menyusun judul halaman dan tombol tambah secara horizontal. */
     display: flex;
+    /* Memberikan jarak antara judul dan tombol tambah. */
     justify-content: space-between;
+    /* Menyelaraskan judul dan tombol secara vertikal. */
     align-items: center;
+    /* Memberikan jarak minimum antara elemen. */
     gap: 15px;
+    /* Memberikan jarak di bawah bagian judul halaman. */
     margin-bottom: 22px;
 }
 
+/* Mengatur judul halaman Data Mobil. */
 .data-intro h2 {
+    /* Menggunakan warna putih untuk judul halaman. */
     color: var(--white);
+    /* Mengatur ukuran judul halaman menjadi 21 piksel. */
     font-size: 21px;
+    /* Membuat judul halaman sedikit lebih tebal. */
     font-weight: 600;
 }
 
+/* Mengatur teks penjelas pada halaman Data Mobil. */
 .data-intro p {
+    /* Menggunakan warna sekunder untuk teks penjelas. */
     color: var(--muted);
+    /* Mengatur ukuran teks penjelas. */
     font-size: 12px;
+    /* Memberikan jarak di atas teks penjelas. */
     margin-top: 5px;
 }
 
+/* Mengatur tampilan tombol untuk membuka form tambah mobil. */
 .add-car-btn {
+    /* Menampilkan tombol menggunakan flexbox. */
     display: inline-flex;
+    /* Menyelaraskan ikon dan teks secara vertikal. */
     align-items: center;
+    /* Menempatkan isi tombol di tengah secara horizontal. */
     justify-content: center;
+    /* Memberikan jarak antara ikon dan teks tombol. */
     gap: 8px;
+    /* Memberikan jarak bagian dalam tombol. */
     padding: 11px 16px;
+    /* Menghilangkan garis pembatas bawaan tombol. */
     border: none;
+    /* Membuat sudut tombol sedikit melengkung. */
     border-radius: 7px;
+    /* Menggunakan warna peach sebagai latar belakang tombol. */
     background: var(--peach);
+    /* Menggunakan warna navy untuk teks tombol. */
     color: var(--navy);
+    /* Menggunakan jenis huruf yang sama dengan halaman. */
     font-family: inherit;
+    /* Mengatur ukuran tulisan tombol. */
     font-size: 12px;
+    /* Membuat tulisan tombol menjadi tebal. */
     font-weight: 700;
+    /* Mengubah kursor menjadi tangan ketika diarahkan ke tombol. */
     cursor: pointer;
+    /* Memberikan transisi halus ketika tampilan tombol berubah. */
     transition: 0.2s;
 }
 
+/* Memberikan efek ketika kursor diarahkan ke tombol tambah mobil. */
 .add-car-btn:hover {
+    /* Membuat warna tombol sedikit lebih terang ketika diarahkan kursor. */
     filter: brightness(1.05);
+    /* Menggeser tombol sedikit ke atas ketika diarahkan kursor. */
     transform: translateY(-1px);
 }
 
+/* Mengatur ukuran ikon pada tombol tambah mobil. */
 .add-car-btn svg {
+    /* Menentukan lebar ikon tombol tambah. */
     width: 16px;
+    /* Menentukan tinggi ikon tombol tambah. */
     height: 16px;
 }
 
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: KARTU RINGKASAN DATA MOBIL
+========================================================= */
+
+/* Mengatur susunan kartu ringkasan mobil. */
 .car-summary {
+    /* Menggunakan CSS Grid untuk menyusun kartu ringkasan. */
     display: grid;
+    /* Membagi kartu ringkasan menjadi tiga kolom dengan lebar sama. */
     grid-template-columns: repeat(3, 1fr);
+    /* Memberikan jarak antar kartu ringkasan. */
     gap: 16px;
+    /* Memberikan jarak di bawah kelompok kartu ringkasan. */
     margin-bottom: 22px;
 }
 
+/* Mengatur tampilan setiap kartu ringkasan mobil. */
 .car-summary-card {
+    /* Menggunakan warna kartu sebagai latar belakang. */
     background: var(--card);
+    /* Memberikan garis pembatas pada kartu ringkasan. */
     border: 1px solid var(--border);
+    /* Membuat sudut kartu sedikit melengkung. */
     border-radius: 10px;
+    /* Memberikan jarak bagian dalam kartu ringkasan. */
     padding: 18px 20px;
 }
 
+/* Mengatur teks keterangan pada kartu ringkasan mobil. */
 .car-summary-card span {
+    /* Membuat teks keterangan tampil sebagai elemen blok. */
     display: block;
+    /* Menggunakan warna sekunder untuk teks keterangan. */
     color: var(--muted);
+    /* Mengatur ukuran teks keterangan. */
     font-size: 12px;
 }
 
+/* Mengatur angka jumlah data pada kartu ringkasan mobil. */
 .car-summary-card strong {
+    /* Membuat angka jumlah tampil sebagai elemen blok. */
     display: block;
+    /* Menggunakan warna putih untuk angka jumlah. */
     color: var(--white);
+    /* Mengatur ukuran angka jumlah. */
     font-size: 26px;
+    /* Membuat angka jumlah menjadi tebal. */
     font-weight: 700;
+    /* Memberikan jarak di atas angka jumlah. */
     margin-top: 7px;
 }
 
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: PANEL TABEL DAN TOOLBAR
+========================================================= */
+
+/* Mengatur padding panel tabel mobil. */
 .car-table-panel {
+    /* Memberikan jarak bagian dalam panel tabel mobil. */
     padding: 22px;
 }
 
+/* Mengatur susunan judul tabel dan bagian pencarian/filter. */
 .car-toolbar {
+    /* Menyusun judul dan filter secara horizontal. */
     display: flex;
+    /* Memberikan jarak antara judul dan bagian filter. */
     justify-content: space-between;
+    /* Menyelaraskan elemen toolbar secara vertikal. */
     align-items: center;
+    /* Memberikan jarak minimum antar elemen toolbar. */
     gap: 18px;
+    /* Memberikan jarak di bawah toolbar. */
     margin-bottom: 22px;
 }
 
+/* Mengatur judul bagian tabel mobil. */
 .car-toolbar h3 {
+    /* Menggunakan warna putih untuk judul toolbar. */
     color: var(--white);
+    /* Mengatur ukuran tulisan judul toolbar. */
     font-size: 15px;
+    /* Membuat judul toolbar sedikit lebih tebal. */
     font-weight: 600;
 }
 
+/* Mengatur teks penjelas pada bagian tabel mobil. */
 .car-toolbar p {
+    /* Menggunakan warna sekunder untuk teks penjelas. */
     color: var(--muted);
+    /* Mengatur ukuran teks penjelas. */
     font-size: 11px;
+    /* Memberikan jarak di atas teks penjelas. */
     margin-top: 5px;
 }
 
+/* Mengatur susunan kotak pencarian dan pilihan filter mobil. */
 .car-filters {
+    /* Menyusun kolom pencarian dan filter menggunakan flexbox. */
     display: flex;
+    /* Menyelaraskan kolom pencarian dan filter secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antara pencarian dan filter. */
     gap: 10px;
 }
 
+/* Mengatur tampilan kotak pencarian mobil. */
 .car-search {
+    /* Menyusun ikon dan kolom input pencarian secara horizontal. */
     display: flex;
+    /* Menyelaraskan ikon dan input secara vertikal. */
     align-items: center;
+    /* Memberikan jarak antara ikon dan input pencarian. */
     gap: 9px;
+    /* Menggunakan warna navy sebagai latar belakang pencarian. */
     background: var(--navy);
+    /* Memberikan garis pembatas pada kotak pencarian. */
     border: 1px solid var(--border);
+    /* Membuat sudut kotak pencarian sedikit melengkung. */
     border-radius: 7px;
+    /* Memberikan jarak bagian dalam kotak pencarian. */
     padding: 0 11px;
+    /* Menentukan tinggi kotak pencarian sebesar 38 piksel. */
     height: 38px;
+    /* Menentukan lebar kotak pencarian sebesar 230 piksel. */
     width: 230px;
 }
 
+/* Mengatur ukuran dan warna ikon pencarian mobil. */
 .car-search svg {
+    /* Menentukan lebar ikon pencarian. */
     width: 16px;
+    /* Menentukan tinggi ikon pencarian. */
     height: 16px;
+    /* Menggunakan warna sekunder untuk ikon pencarian. */
     color: var(--secondary);
+    /* Mencegah ikon mengecil ketika ruang pencarian terbatas. */
     flex-shrink: 0;
 }
 
+/* Mengatur tampilan kolom input pencarian mobil. */
 .car-search input {
+    /* Membuat input menggunakan seluruh ruang yang tersedia. */
     width: 100%;
+    /* Mencegah input memiliki lebar minimum yang terlalu besar. */
     min-width: 0;
+    /* Menghilangkan garis pembatas bawaan input. */
     border: none;
+    /* Menghilangkan garis fokus bawaan input. */
     outline: none;
+    /* Membuat latar belakang input transparan. */
     background: transparent;
+    /* Menggunakan warna putih untuk teks pencarian. */
     color: var(--white);
+    /* Menggunakan jenis huruf yang sama dengan elemen induknya. */
     font-family: inherit;
+    /* Mengatur ukuran tulisan input pencarian. */
     font-size: 11px;
 }
 
+/* Mengatur warna teks petunjuk pada input pencarian mobil. */
 .car-search input::placeholder {
+    /* Menggunakan warna sekunder untuk teks petunjuk pencarian. */
     color: var(--secondary);
 }
 
+/* Mengatur tampilan pilihan filter dan input form mobil. */
 .car-filters select,
 .car-form-grid input,
 .car-form-grid select {
+    /* Menentukan tinggi elemen filter dan input sebesar 38 piksel. */
     height: 38px;
+    /* Menggunakan warna navy sebagai latar belakang elemen. */
     background: var(--navy);
+    /* Menggunakan warna putih untuk teks elemen. */
     color: var(--white);
+    /* Memberikan garis pembatas pada elemen. */
     border: 1px solid var(--border);
+    /* Membuat sudut elemen sedikit melengkung. */
     border-radius: 7px;
+    /* Memberikan jarak bagian dalam elemen secara horizontal. */
     padding: 0 11px;
+    /* Menggunakan jenis huruf yang sama dengan elemen induknya. */
     font-family: inherit;
+    /* Mengatur ukuran tulisan pada elemen. */
     font-size: 11px;
+    /* Menghilangkan garis outline bawaan browser. */
     outline: none;
 }
 
-.car-filters select {
-    min-width: 135px;
+/* Mengatur lebar kotak filter status pada menu Data Mobil. */
+.car-filters select { /*kotak filter pada mobil */
+    /* Menentukan lebar minimum kotak pilihan filter. */
+    min-width: 155px;
 }
 
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: TABEL DAFTAR MOBIL
+========================================================= */
+
+/* Mengatur lebar minimum tabel mobil. */
+.car-table {
+    /* Menentukan lebar minimum tabel agar kolom tetap terbaca. */
+    min-width: 760px;
+}
+
+/* Mengatur tampilan judul kolom tabel mobil. */
+.car-table th {
+    /* Memberikan jarak bagian dalam judul kolom. */
+    padding: 15px 13px;
+    /* Menggunakan warna abu-abu kebiruan untuk tulisan judul kolom. */
+    color: #aeb2c8;
+    /* Menggunakan warna navy transparan sebagai latar belakang judul kolom. */
+    background: rgba(45,50,80,.6);
+    /* Mengatur ukuran tulisan judul kolom. */
+    font-size: 12px;
+    /* Mengatur ketebalan tulisan judul kolom. */
+    font-weight: 600;
+    /* Meratakan tulisan judul kolom ke sisi kiri. */
+    text-align: left;
+}
+
+/* Mengatur padding pada isi tabel mobil. */
+.car-table td {
+    /* Memberikan jarak bagian dalam setiap sel tabel mobil. */
+    padding: 15px 12px;
+}
+
+/* Mengatur susunan ikon dan nama mobil pada tabel. */
+.car-name {
+    /* Menyusun ikon dan nama mobil secara horizontal. */
+    display: flex;
+    /* Menyelaraskan ikon dan nama mobil secara vertikal. */
+    align-items: center;
+    /* Memberikan jarak antara ikon dan nama mobil. */
+    gap: 10px;
+}
+
+/* Mengatur tampilan nama mobil pada tabel. */
+.car-name strong {
+    /* Menggunakan warna putih untuk nama mobil. */
+    color: var(--white);
+    /* Mengatur ukuran tulisan nama mobil. */
+    font-size: 11px;
+    /* Membuat tulisan nama mobil sedikit lebih tebal. */
+    font-weight: 600;
+}
+
+/* Mengatur kotak ikon mobil pada tabel. */
+.car-icon {
+    /* Menentukan lebar kotak ikon mobil. */
+    width: 35px;
+    /* Menentukan tinggi kotak ikon mobil. */
+    height: 35px;
+    /* Menggunakan warna navy sebagai latar belakang ikon. */
+    background: var(--navy);
+    /* Membuat sudut kotak ikon sedikit melengkung. */
+    border-radius: 7px;
+    /* Menggunakan flexbox untuk mengatur posisi ikon. */
+    display: flex;
+    /* Menyelaraskan ikon ke tengah secara vertikal. */
+    align-items: center;
+    /* Menyelaraskan ikon ke tengah secara horizontal. */
+    justify-content: center;
+    /* Menggunakan warna peach untuk ikon mobil. */
+    color: var(--peach);
+}
+
+/* Mengatur ukuran ikon mobil pada tabel. */
+.car-icon svg {
+    /* Menentukan lebar ikon mobil. */
+    width: 18px;
+    /* Menentukan tinggi ikon mobil. */
+    height: 18px;
+}
+
+/* Mengatur bentuk dan ukuran label status mobil pada tabel. */
+.car-status {
+    /* Membuat label status dapat diatur ukurannya. */
+    display: inline-block;
+    /* Memberikan jarak bagian dalam label status. */
+    padding: 6px 9px;
+    /* Membuat sudut label status berbentuk kapsul. */
+    border-radius: 15px;
+    /* Mengatur ukuran tulisan status mobil. */
+    font-size: 10px;
+    /* Membuat tulisan status mobil menjadi tebal. */
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: WARNA STATUS MOBIL
+========================================================= */
+
+/* STATUS MOBIL */
+
+/* Tersedia - Hijau */
+/* Mengatur tampilan status mobil yang tersedia untuk disewa. */
+.available-status {
+    /* Menggunakan latar belakang hijau transparan. */
+    background: rgba(85, 184, 137, 0.15);
+    /* Menggunakan warna hijau untuk tulisan status tersedia. */
+    color: #55B889;
+    /* Memberikan garis pembatas hijau transparan. */
+    border: 1px solid rgba(85, 184, 137, 0.25);
+}
+
+/* Disewa - Ungu */
+/* Mengatur tampilan status mobil yang sedang disewa pelanggan. */
+.rented-status {
+    /* Menggunakan latar belakang ungu transparan. */
+    background: rgba(155, 138, 216, 0.15);
+    /* Menggunakan warna ungu untuk tulisan status disewa. */
+    color: #B5A5F0;
+    /* Memberikan garis pembatas ungu transparan. */
+    border: 1px solid rgba(155, 138, 216, 0.25);
+}
+
+/* Perawatan - Oranye */
+/* Mengatur tampilan status mobil yang sedang dalam perawatan. */
+.maintenance-status {
+    /* Menggunakan latar belakang oranye transparan. */
+    background: rgba(217, 139, 66, 0.15);
+    /* Menggunakan warna oranye untuk tulisan status perawatan. */
+    color: #E5A45F;
+    /* Memberikan garis pembatas oranye transparan. */
+    border: 1px solid rgba(217, 139, 66, 0.25);
+}
+
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: TOMBOL AKSI DETAIL, EDIT, DAN HAPUS
+========================================================= */
+
+/* Mengatur susunan dan jarak antar tombol Detail, Edit, dan Hapus. */
+.action-buttons {
+    /* Menyusun tombol aksi secara horizontal. */
+    display: flex;
+    /* Menyelaraskan tombol aksi secara vertikal. */
+    align-items: center;
+    /* Memberikan jarak antar tombol aksi. */
+    gap: 6px;
+}
+
+/* Mengatur ukuran dan tampilan kotak setiap tombol aksi. */
+.action-btn {
+    /* Menentukan lebar tombol aksi. */
+    width: 29px;
+    /* Menentukan tinggi tombol aksi. */
+    height: 29px;
+    /* Menggunakan flexbox untuk mengatur posisi ikon tombol. */
+    display: flex;
+    /* Menempatkan ikon di tengah secara horizontal. */
+    justify-content: center;
+    /* Menempatkan ikon di tengah secara vertikal. */
+    align-items: center;
+    /* Memberikan garis pembatas pada tombol aksi. */
+    border: 1px solid var(--border);
+    /* Membuat sudut tombol aksi sedikit melengkung. */
+    border-radius: 6px;
+    /* Menggunakan warna navy sebagai latar belakang tombol. */
+    background: var(--navy);
+    /* Menggunakan warna sekunder untuk ikon tombol. */
+    color: var(--muted);
+    /* Mengubah kursor menjadi tangan ketika diarahkan ke tombol. */
+    cursor: pointer;
+    /* Memberikan transisi halus pada perubahan tampilan tombol. */
+    transition: 0.2s;
+    /* Mengatur ukuran tulisan atau ikon pada tombol. */
+    font-size: 16px;
+}
+
+/* Aturan hover lama untuk tombol aksi yang saat ini dinonaktifkan. */
+/*.action-btn:hover { */
+    /*color: var(--peach);*/
+   /* border-color: var(--peach); */
+/* } */
+
+/* Mengatur ukuran ikon pada tombol aksi mobil. */
+.action-btn svg {
+    /* Menentukan lebar ikon tombol aksi. */
+    width: 16px;
+    /* Menentukan tinggi ikon tombol aksi. */
+    height: 16px;
+}
+
+/* Mengatur warna tombol hapus ketika kursor diarahkan ke tombol. */
+.delete-btn:hover {
+    /* Mengubah warna tulisan atau ikon menjadi merah muda. */
+    color: #F08B8B;
+    /* Mengubah garis pembatas menjadi merah muda. */
+    border-color: #F08B8B;
+}
+
+/* Mengatur keterangan jumlah data pada bagian bawah tabel mobil. */
+.table-note {
+    /* Menggunakan warna sekunder untuk keterangan tabel. */
+    color: var(--muted);
+    /* Mengatur ukuran tulisan keterangan tabel. */
+    font-size: 10px;
+    /* Memberikan jarak di atas keterangan tabel. */
+    margin-top: 16px;
+    /* Memberikan jarak antara teks dan batas input. */
+    padding: 0 11px;
+    /* Menggunakan jenis huruf yang sama dengan website. */
+    font-family: inherit;
+    /* Mengatur ukuran teks input. */
+    font-size: 11px;
+    /* Menghilangkan garis outline bawaan browser. */
+    outline: none;
+}
+
+/* Mengatur lebar minimum pilihan filter status mobil. */
+.car-filters select {
+    min-width: 155px;
+}
+
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: TABEL DAFTAR MOBIL
+   Mengatur tampilan tabel yang berisi daftar kendaraan.
+========================================================= */
+
+/* Mengatur lebar minimum tabel agar kolom tidak terlalu sempit. */
 .car-table {
     min-width: 760px;
 }
 
+/* Mengatur tampilan judul kolom tabel mobil. */
 .car-table th {
-    background: var(--navy);
-    color: var(--secondary);
-    padding: 14px 12px;
+    padding: 15px 13px;
+    color: #AEB2C8;
+    background: rgba(45, 50, 80, 0.6);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
 }
 
+/* Mengatur jarak isi setiap kolom tabel mobil. */
 .car-table td {
     padding: 15px 12px;
 }
 
+/* Mengatur posisi ikon dan nama mobil dalam satu baris. */
 .car-name {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+/* Mengatur tampilan nama mobil pada tabel. */
 .car-name strong {
     color: var(--white);
     font-size: 11px;
     font-weight: 600;
 }
 
+/* Mengatur kotak ikon mobil pada tabel. */
 .car-icon {
     width: 35px;
     height: 35px;
@@ -939,48 +1941,63 @@ footer {
     color: var(--peach);
 }
 
+/* Mengatur ukuran ikon mobil pada tabel. */
 .car-icon svg {
     width: 18px;
     height: 18px;
 }
 
+/* Mengatur bentuk dan ukuran label status mobil. */
 .car-status {
     display: inline-block;
     padding: 6px 9px;
-    border-radius: 5px;
+    border-radius: 15px;
     font-size: 10px;
     font-weight: 600;
 }
 
 
-/* STATUS MOBIL */
-/* Tersedia - Hijau */
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: WARNA STATUS MOBIL
+   Membedakan status Tersedia, Disewa, dan Perawatan.
+========================================================= */
+
+/* Mengatur warna status mobil yang tersedia. */
 .available-status {
     background: rgba(85, 184, 137, 0.15);
     color: #55B889;
     border: 1px solid rgba(85, 184, 137, 0.25);
 }
 
-/* Disewa - Ungu */
+/* Mengatur warna status mobil yang sedang disewa. */
 .rented-status {
     background: rgba(155, 138, 216, 0.15);
     color: #B5A5F0;
     border: 1px solid rgba(155, 138, 216, 0.25);
 }
 
-/* Perawatan - Oranye */
+/* Mengatur warna status mobil yang sedang dalam perawatan. */
 .maintenance-status {
     background: rgba(217, 139, 66, 0.15);
     color: #E5A45F;
     border: 1px solid rgba(217, 139, 66, 0.25);
 }
 
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: TOMBOL AKSI DETAIL, EDIT, DAN HAPUS
+========================================================= */
+
+/* Mengatur posisi dan jarak antartombol aksi pada tabel. */
 .action-buttons {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
+/* Mengatur ukuran dan tampilan dasar tombol aksi. */
 .action-btn {
     width: 29px;
     height: 29px;
@@ -993,168 +2010,59 @@ footer {
     color: var(--muted);
     cursor: pointer;
     transition: 0.2s;
+    font-size: 16px;
 }
 
-.action-btn:hover {
-    color: var(--peach);
-    border-color: var(--peach);
-}
-
+/* Mengatur ukuran ikon di dalam tombol aksi. */
 .action-btn svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
 }
 
+/* Mengatur tampilan tombol Detail ketika diarahkan kursor. */
+.action-btn[title="Detail"]:hover {
+    background: rgba(70, 144, 218, 0.13);
+    border-color: #58A0E9;
+}
+
+/* Mengatur warna dasar tombol Edit. */
+.edit-btn {
+    color: #D98B42;
+}
+
+/* Mengatur tampilan tombol Edit ketika diarahkan kursor. */
+.edit-btn:hover {
+    background: rgba(217, 139, 66, 0.13);
+    border-color: #D98B42;
+}
+
+/* Mengatur warna dasar tombol Hapus. */
+.delete-btn {
+    color: #D9534F;
+}
+
+/* Mengatur tampilan tombol Hapus ketika diarahkan kursor. */
 .delete-btn:hover {
-    color: #F08B8B;
-    border-color: #F08B8B;
+    background: rgba(217, 83, 79, 0.13);
+    color: #C13F3A;
+    border-color: rgba(217, 83, 79, 0.5);
 }
 
+/* Mengatur teks keterangan jumlah data di bawah tabel. */
 .table-note {
     color: var(--muted);
     font-size: 10px;
     margin-top: 16px;
 }
 
-/* FORM TAMBAH MOBIL */
 
-.car-form-panel {
-    display: none;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 22px;
-    margin-top: 22px;
-}
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: POPUP TAMBAH DAN EDIT MOBIL
+   Mengatur form agar tampil sebagai popup di tengah layar.
+========================================================= */
 
-.car-form-panel.show {
-    display: block;
-}
-
-.car-form-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 22px;
-}
-
-.car-form-header h3 {
-    color: var(--white);
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.car-form-header p {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.car-form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 17px;
-}
-
-.car-form-grid label {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.car-form-grid input,
-.car-form-grid select {
-    width: 100%;
-}
-
-.car-form-grid input:focus,
-.car-form-grid select:focus {
-    border-color: var(--peach);
-}
-
-.car-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.cancel-btn {
-    padding: 10px 16px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: transparent;
-    color: var(--white);
-    font-family: inherit;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-/* RESPONSIVE DATA MOBIL */
-
-@media (max-width: 900px) {
-    .car-toolbar {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .car-filters {
-        width: 100%;
-    }
-
-    .car-search {
-        flex: 1;
-    }
-}
-
-@media (max-width: 600px) {
-    .data-intro {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .car-summary {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .car-summary-card {
-        padding: 14px 17px;
-    }
-
-    .car-summary-card strong {
-        font-size: 23px;
-    }
-
-    .car-filters {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .car-search {
-        width: 100%;
-        flex: auto;
-    }
-
-    .car-filters select {
-        width: 100%;
-    }
-
-    .car-form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .car-table-panel,
-    .car-form-panel {
-        padding: 16px;
-    }
-}
-
-
-/* POPUP TAMBAH MOBIL */
+/* Mengatur tampilan dasar latar belakang popup form mobil. */
 .car-form-panel {
     display: none;
     position: fixed;
@@ -1164,19 +2072,27 @@ footer {
     backdrop-filter: blur(5px);
     align-items: center;
     justify-content: center;
+    flex-direction: column;
+    gap: 0;
     padding: 20px;
     overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 22px;
 }
 
+/* Menampilkan popup form ketika class show ditambahkan. */
 .car-form-panel.show {
     display: flex;
 }
 
+/* Mengatur lebar header dan form agar memenuhi area popup. */
 .car-form-panel form,
 .car-form-panel .car-form-header {
     width: 100%;
 }
 
+/* Membatasi lebar header dan form agar tidak terlalu lebar. */
 .car-form-panel > .car-form-header,
 .car-form-panel > form {
     max-width: 650px;
@@ -1184,36 +2100,54 @@ footer {
     margin-right: auto;
 }
 
+/* Mengatur tampilan bagian header popup form mobil. */
 .car-form-panel > .car-form-header {
     background: #424769;
     border-radius: 14px 14px 0 0;
-    padding: 24px 28px 12px;
+    padding: 24px 28px 20px;
+    margin: 0 auto;
+    border-bottom: none;
 }
 
+/* Mengatur tampilan bagian form popup mobil. */
 .car-form-panel > form {
     background: #424769;
     border-radius: 0 0 14px 14px;
-    padding: 10px 28px 28px;
+    padding: 0 28px 28px;
+    margin: 0 auto;
+    border-top: none;
 }
 
-.car-form-panel {
-    flex-direction: column;
+/* Mengatur posisi judul dan tombol pada header popup. */
+.car-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
 }
 
+/* Mengatur warna dan ukuran judul popup mobil. */
 .car-form-header h3 {
     color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
 }
 
+/* Mengatur warna dan ukuran teks penjelas popup mobil. */
 .car-form-header p {
     color: #B8BCD0;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
+/* Mengatur susunan kolom input pada popup form mobil. */
 .car-form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px;
 }
 
+/* Mengatur posisi dan tampilan label input popup mobil. */
 .car-form-grid label {
     display: flex;
     flex-direction: column;
@@ -1223,23 +2157,28 @@ footer {
     font-weight: 600;
 }
 
+/* Mengatur tampilan kolom input dan pilihan pada popup mobil. */
 .car-form-grid input,
 .car-form-grid select {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid rgba(255,255,255,0.12);
+    height: 38px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 8px;
     background: #2D3250;
     color: #FFFFFF;
     font-family: inherit;
+    font-size: 11px;
     outline: none;
 }
 
+/* Memberikan warna border ketika input popup sedang dipilih. */
 .car-form-grid input:focus,
 .car-form-grid select:focus {
     border-color: #F9B17A;
 }
 
+/* Mengatur posisi tombol Simpan dan Batal pada popup mobil. */
 .car-form-actions {
     display: flex;
     justify-content: flex-end;
@@ -1247,11 +2186,108 @@ footer {
     margin-top: 25px;
 }
 
+/* Mengatur tampilan tombol Batal pada form mobil. */
+.cancel-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Memberikan efek hover pada tombol Batal. */
+.cancel-btn:hover {
+    background: var(--navy);
+    border-color: var(--secondary);
+}
+
+
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: RESPONSIVE TABEL DAN FORM
+   Menyesuaikan tampilan Data Mobil pada berbagai ukuran layar.
+========================================================= */
+
+/* Mengatur toolbar Data Mobil pada layar maksimal 900px. */
+@media (max-width: 900px) {
+    /* Menyusun judul tabel dan filter secara vertikal. */
+    .car-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Membuat bagian filter memenuhi lebar panel. */
+    .car-filters {
+        width: 100%;
+    }
+
+    /* Membuat kotak pencarian menyesuaikan ruang tersedia. */
+    .car-search {
+        flex: 1;
+    }
+}
+
+/* Mengatur tampilan Data Mobil pada layar maksimal 600px. */
 @media (max-width: 600px) {
+    /* Menyusun judul halaman dan tombol tambah secara vertikal. */
+    .data-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Menampilkan kartu ringkasan dalam satu kolom. */
+    .car-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* Mengurangi padding kartu ringkasan pada ponsel. */
+    .car-summary-card {
+        padding: 14px 17px;
+    }
+
+    /* Menyesuaikan ukuran angka pada kartu ringkasan. */
+    .car-summary-card strong {
+        font-size: 23px;
+    }
+
+    /* Menyusun filter secara vertikal. */
+    .car-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Membuat kotak pencarian memenuhi lebar layar. */
+    .car-search {
+        width: 100%;
+        flex: auto;
+    }
+
+    /* Membuat pilihan filter memenuhi lebar layar. */
+    .car-filters select {
+        width: 100%;
+    }
+
+    /* Menyusun kolom input form menjadi satu kolom. */
     .car-form-grid {
         grid-template-columns: 1fr;
     }
 
+    /* Mengurangi padding panel tabel pada ponsel. */
+    .car-table-panel {
+        padding: 16px;
+    }
+
+    /* Mengurangi padding latar popup pada ponsel. */
+    .car-form-panel {
+        padding: 16px;
+    }
+
+    /* Mengurangi padding horizontal header dan form popup. */
     .car-form-panel > .car-form-header,
     .car-form-panel > form {
         padding-left: 18px;
@@ -1260,45 +2296,13 @@ footer {
 }
 
 
-/* PERBAIKAN BACKGROUND POPUP */
-.car-form-panel > .car-form-header {
-    background: #424769;
-    border-radius: 14px 14px 0 0;
-    padding: 24px 28px 20px;
-    margin: 0 auto;
-}
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: POPUP KONFIRMASI HAPUS MOBIL
+   Mengatur tampilan popup sebelum data mobil dihapus.
+========================================================= */
 
-.car-form-panel > form {
-    background: #424769;
-    border-radius: 0 0 14px 14px;
-    padding: 0 28px 28px;
-    margin: 0 auto;
-}
-
-/* Hilangkan jarak bawaan antar elemen */
-.car-form-panel {
-    gap: 0;
-}
-
-/* Judul dan form menyatu */
-.car-form-panel > .car-form-header {
-    border-bottom: none;
-}
-
-.car-form-panel > form {
-    border-top: none;
-}
-
-@media (max-width: 600px) {
-    .car-form-panel > .car-form-header,
-    .car-form-panel > form {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-}
-
-
-/* POPUP KONFIRMASI HAPUS */
+/* Mengatur latar belakang popup konfirmasi hapus. */
 .delete-modal {
     display: none;
     position: fixed;
@@ -1311,232 +2315,38 @@ footer {
     padding: 20px;
 }
 
+/* Menampilkan popup hapus ketika class show ditambahkan. */
 .delete-modal.show {
     display: flex;
 }
 
-.delete-modal-content {
-    width: 100%;
-    max-width: 410px;
-    background: #424769;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
-    padding: 30px;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    animation: popupAppear 0.2s ease;
-}
-
-@keyframes popupAppear {
-    from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.delete-modal-icon {
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(249,177,122,0.12);
-    color: #F9B17A;
-    border-radius: 15px;
-}
-
-.delete-modal-icon i {
-    width: 25px;
-    height: 25px;
-}
-
-.delete-modal-content h3 {
-    color: #FFFFFF;
-    font-size: 19px;
-    margin-bottom: 10px;
-}
-
-.delete-modal-content > p {
-    color: #B8BCD0;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.delete-car-info {
-    background: #2D3250;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 18px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.delete-car-info strong {
-    color: #FFFFFF;
-    font-size: 14px;
-}
-
-.delete-car-info span {
-    color: #B8BCD0;
-    font-size: 12px;
-}
-
-.delete-modal-content .delete-warning {
-    color: #F9B17A;
-    font-size: 12px;
-    margin-bottom: 22px;
-}
-
-.delete-modal-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-.delete-modal-actions button {
-    flex: 1;
-    padding: 11px 15px;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.confirm-delete-btn {
-    background: #F9B17A;
-    color: #2D3250;
-    border: none;
-}
-
-.confirm-delete-btn:hover {
-    background: #ffc397;
-}
-
-.delete-modal-actions .cancel-btn {
-    background: transparent;
-    color: #FFFFFF;
-    border: 1px solid #676F9D;
-}
-
-.delete-modal-actions .cancel-btn:hover {
-    background: #2D3250;
-}
-
-/* Tombol hapus pada tabel */
-.delete-btn {
-    color: #D9534F;
-}
-
-.delete-btn:hover {
-    background: rgba(217, 83, 79, 0.12);
-    color: #C13F3A;
-}
-
-/* Tombol konfirmasi hapus */
-.delete-confirm-btn {
-    background: #D9534F;
-    color: #FFFFFF;
-    border: none;
-    padding: 11px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
-    transition: 0.2s;
-}
-
-.delete-confirm-btn:hover {
-    background: #C13F3A;
-}
-
-
-/* Popup konfirmasi hapus */
-#deleteFormPanel .car-form-header {
-    background: #3B303D;
-    border-bottom: 1px solid rgba(217, 83, 79, 0.25);
-}
-
-#deleteFormPanel .car-form-header h2 {
-    color: #F08080;
-}
-
-#deleteFormPanel > form {
-    background: #3B303D;
-}
-
-#deleteFormPanel .delete-warning-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: rgba(217, 83, 79, 0.15);
-    color: #F08080;
-    margin-bottom: 16px;
-}
-
-#deleteFormPanel .delete-warning-icon i {
-    width: 25px;
-    height: 25px;
-}
-
-#deleteFormPanel .delete-confirm-btn {
-    background: #D9534F;
-    color: #FFFFFF;
-}
-
-#deleteFormPanel .delete-confirm-btn:hover {
-    background: #C13F3A;
-}
-
-
-/* POPUP KONFIRMASI HAPUS */
-.delete-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(15, 18, 38, 0.78);
-    backdrop-filter: blur(5px);
-}
-
-.delete-modal.show {
-    display: flex;
-}
-
+/* Mengatur ukuran dan tampilan kotak utama popup hapus. */
 .delete-modal-content {
     width: 100%;
     max-width: 420px;
-    padding: 30px;
-    border-radius: 16px;
     background: #424769;
-    text-align: center;
     border: 1px solid rgba(217, 83, 79, 0.3);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     animation: deletePopup 0.2s ease;
 }
 
+/* Mengatur animasi kemunculan popup hapus dan detail mobil. */
 @keyframes deletePopup {
     from {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+/* Mengatur ukuran dan tampilan kotak ikon peringatan popup. */
 .delete-modal-icon {
     width: 58px;
     height: 58px;
@@ -1549,41 +2359,57 @@ footer {
     color: #F08080;
 }
 
+/* Mengatur ukuran ikon peringatan pada popup hapus. */
 .delete-modal-icon i {
     width: 29px;
     height: 29px;
 }
 
+/* Mengatur judul popup konfirmasi hapus. */
 .delete-modal-content h3 {
     color: #FFFFFF;
+    font-size: 19px;
     margin-bottom: 10px;
 }
 
+/* Mengatur teks penjelas pada popup konfirmasi hapus. */
+.delete-modal-content > p {
+    color: #B8BCD0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Mengatur tampilan deskripsi tambahan penghapusan. */
 .delete-description {
     color: #D5D6E0;
     font-size: 13px;
     margin-bottom: 18px;
 }
 
+/* Mengatur kotak informasi mobil yang akan dihapus. */
 .delete-car-info {
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding: 15px;
-    margin-bottom: 16px;
+    margin: 18px 0 16px;
     border-radius: 10px;
     background: #2D3250;
 }
 
+/* Mengatur nama mobil dalam informasi popup hapus. */
 .delete-car-info strong {
     color: #FFFFFF;
+    font-size: 14px;
 }
 
+/* Mengatur informasi tambahan mobil dalam popup hapus. */
 .delete-car-info span {
     color: #BFC2D2;
     font-size: 13px;
 }
 
+/* Mengatur tampilan kotak peringatan sebelum penghapusan. */
 .delete-warning {
     display: flex;
     align-items: center;
@@ -1597,18 +2423,39 @@ footer {
     font-size: 12px;
 }
 
+/* Mempertahankan warna teks peringatan sesuai desain popup. */
+.delete-modal-content .delete-warning {
+    color: #F9B17A;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+/* Mengatur ukuran ikon pada kotak peringatan penghapusan. */
 .delete-warning i {
     width: 16px;
     height: 16px;
     flex-shrink: 0;
 }
 
+/* Mengatur posisi tombol konfirmasi dan batal pada popup. */
 .delete-modal-actions {
     display: flex;
     justify-content: center;
     gap: 12px;
 }
 
+/* Mengatur ukuran dasar tombol pada popup hapus. */
+.delete-modal-actions button {
+    flex: 1;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Mengatur tampilan tombol konfirmasi penghapusan. */
 .confirm-delete-btn {
     display: flex;
     align-items: center;
@@ -1625,61 +2472,126 @@ footer {
     transition: 0.2s;
 }
 
+/* Mengubah warna tombol konfirmasi ketika diarahkan kursor. */
 .confirm-delete-btn:hover {
     background: #C13F3A;
 }
 
+/* Mengatur ukuran ikon pada tombol konfirmasi penghapusan. */
 .confirm-delete-btn i {
     width: 16px;
     height: 16px;
 }
 
+/* Mengatur tampilan tombol Batal pada popup hapus. */
+.delete-modal-actions .cancel-btn {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #676F9D;
+}
+
+/* Memberikan efek hover pada tombol Batal popup hapus. */
+.delete-modal-actions .cancel-btn:hover {
+    background: #2D3250;
+}
+
+/* Menyesuaikan ukuran popup hapus pada layar maksimal 480px. */
 @media (max-width: 480px) {
+    /* Mengurangi padding kotak popup pada ponsel. */
     .delete-modal-content {
         padding: 24px 18px;
     }
 
+    /* Menyusun tombol popup secara vertikal. */
     .delete-modal-actions {
         flex-direction: column-reverse;
     }
 
+    /* Membuat tombol popup memenuhi lebar kotak. */
     .delete-modal-actions button {
         width: 100%;
     }
 }
 
 
-/* WARNA IKON AKSI TABEL */
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: POPUP HAPUS DENGAN ID deleteFormPanel
+   Mengatur tampilan khusus popup konfirmasi hapus berbasis form.
+========================================================= */
 
-/* Detail - Biru */
-.action-btn[title="Detail"] {
-    color: #3979B8;
+/* Mengatur warna latar belakang header popup hapus. */
+#deleteFormPanel .car-form-header {
+    background: #3B303D;
+    border-bottom: 1px solid rgba(217, 83, 79, 0.25);
 }
 
-.action-btn[title="Detail"]:hover {
-    background: rgba(57, 121, 184, 0.13);
+/* Mengatur warna judul pada header popup hapus. */
+#deleteFormPanel .car-form-header h2 {
+    color: #F08080;
 }
 
-/* Edit - Oranye */
-.edit-btn {
-    color: #D98B42;
+/* Mengatur warna latar belakang bagian form popup hapus. */
+#deleteFormPanel > form {
+    background: #3B303D;
 }
 
-.edit-btn:hover {
-    background: rgba(217, 139, 66, 0.13);
+/* Mengatur tampilan kotak ikon peringatan popup hapus. */
+#deleteFormPanel .delete-warning-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(217, 83, 79, 0.15);
+    color: #F08080;
+    margin-bottom: 16px;
 }
 
-/* Hapus - Merah */
-.delete-btn {
-    color: #D9534F;
+/* Mengatur ukuran ikon peringatan pada popup hapus. */
+#deleteFormPanel .delete-warning-icon i {
+    width: 25px;
+    height: 25px;
 }
 
-.delete-btn:hover {
-    background: rgba(217, 83, 79, 0.13);
+/* Mengatur warna tombol konfirmasi pada popup hapus. */
+#deleteFormPanel .delete-confirm-btn {
+    background: #D9534F;
+    color: #FFFFFF;
+}
+
+/* Memberikan efek hover pada tombol konfirmasi popup hapus. */
+#deleteFormPanel .delete-confirm-btn:hover {
+    background: #C13F3A;
+}
+
+/* Mengatur tampilan tombol konfirmasi hapus pada form khusus. */
+.delete-confirm-btn {
+    background: #D9534F;
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+/* Memberikan efek hover pada tombol konfirmasi hapus form. */
+.delete-confirm-btn:hover {
+    background: #C13F3A;
 }
 
 
-/* POPUP DETAIL MOBIL */
+/* =========================================================
+   MENU DATA MOBIL
+   BAGIAN: POPUP DETAIL MOBIL
+   Mengatur tampilan informasi lengkap mobil yang dipilih.
+========================================================= */
+
+/* Mengatur latar belakang popup detail mobil. */
 .detail-modal {
     position: fixed;
     inset: 0;
@@ -1692,10 +2604,12 @@ footer {
     backdrop-filter: blur(5px);
 }
 
+/* Menampilkan popup detail ketika class show ditambahkan. */
 .detail-modal.show {
     display: flex;
 }
 
+/* Mengatur ukuran dan tampilan kotak utama popup detail. */
 .detail-modal-content {
     width: 100%;
     max-width: 440px;
@@ -1705,6 +2619,7 @@ footer {
     animation: deletePopup 0.2s ease;
 }
 
+/* Mengatur posisi judul dan tombol pada header popup detail. */
 .detail-modal-header {
     display: flex;
     justify-content: space-between;
@@ -1712,16 +2627,19 @@ footer {
     margin-bottom: 25px;
 }
 
+/* Mengatur judul popup detail mobil. */
 .detail-modal-header h3 {
     color: #FFFFFF;
     margin-bottom: 5px;
 }
 
+/* Mengatur teks penjelas pada header popup detail. */
 .detail-modal-header p {
     color: #BFC2D2;
     font-size: 12px;
 }
 
+/* Mengatur kotak ikon mobil pada popup detail. */
 .detail-car-icon {
     width: 58px;
     height: 58px;
@@ -1734,17 +2652,20 @@ footer {
     color: #AEB8E8;
 }
 
+/* Mengatur ukuran ikon mobil pada popup detail. */
 .detail-car-icon i {
     width: 30px;
     height: 30px;
 }
 
+/* Mengatur posisi dan warna nama mobil pada popup detail. */
 .detail-car-name {
     text-align: center;
     color: #FFFFFF;
     margin-bottom: 5px;
 }
 
+/* Mengatur posisi dan warna ID mobil pada popup detail. */
 .detail-car-id {
     text-align: center;
     color: #BFC2D2;
@@ -1752,12 +2673,14 @@ footer {
     margin-bottom: 22px;
 }
 
+/* Mengatur susunan informasi detail mobil menjadi dua kolom. */
 .detail-information {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
 
+/* Mengatur tampilan kotak informasi detail mobil. */
 .detail-item {
     display: flex;
     flex-direction: column;
@@ -1767,29 +2690,40 @@ footer {
     background: #2D3250;
 }
 
+/* Mengatur teks label pada kotak informasi detail. */
 .detail-item span {
     color: #BFC2D2;
     font-size: 11px;
 }
 
+/* Mengatur nilai informasi pada popup detail mobil. */
 .detail-item strong {
     color: #FFFFFF;
     font-size: 13px;
 }
 
+/* Mengatur lebar tombol tutup popup detail. */
 .detail-close-btn {
     width: 100%;
     margin-top: 20px;
 }
 
+/* Menyesuaikan susunan informasi popup detail pada ponsel. */
 @media (max-width: 480px) {
+    /* Menyusun informasi detail menjadi satu kolom. */
     .detail-information {
         grid-template-columns: 1fr;
     }
 }
 
 
-/* NOTIFIKASI */
+/* =========================================================
+   BAGIAN UMUM
+   BAGIAN: NOTIFIKASI
+   DIGUNAKAN PADA: HALAMAN YANG MENAMPILKAN PESAN BERHASIL ATAU GAGAL
+========================================================= */
+
+/* Mengatur susunan dan tampilan kotak notifikasi. */
 .alert-message {
     display: flex;
     align-items: center;
@@ -1800,16 +2734,19 @@ footer {
     animation: alertAppear 0.3s ease;
 }
 
+/* Mengatur warna latar dan garis notifikasi berhasil. */
 .alert-success {
     background: rgba(85, 184, 137, 0.10);
     border: 1px solid rgba(85, 184, 137, 0.35);
 }
 
+/* Mengatur warna latar dan garis notifikasi gagal. */
 .alert-error {
     background: rgba(217, 83, 79, 0.10);
     border: 1px solid rgba(217, 83, 79, 0.35);
 }
 
+/* Mengatur ukuran dan posisi kotak ikon notifikasi. */
 .alert-icon {
     width: 40px;
     height: 40px;
@@ -1820,26 +2757,31 @@ footer {
     border-radius: 10px;
 }
 
+/* Mengatur warna ikon pada notifikasi berhasil. */
 .alert-success .alert-icon {
     background: rgba(85, 184, 137, 0.15);
     color: #55B889;
 }
 
+/* Mengatur warna ikon pada notifikasi gagal. */
 .alert-error .alert-icon {
     background: rgba(217, 83, 79, 0.15);
     color: #D9534F;
 }
 
+/* Mengatur area isi pesan agar menggunakan ruang yang tersedia. */
 .alert-content {
     flex: 1;
 }
 
+/* Mengatur tampilan judul pesan notifikasi. */
 .alert-content strong {
     display: block;
     font-size: 14px;
     margin-bottom: 4px;
 }
 
+/* Mengatur tampilan teks penjelas notifikasi. */
 .alert-content p {
     font-size: 12px;
     color: #B8BBD0;
@@ -1847,6 +2789,7 @@ footer {
     line-height: 1.5;
 }
 
+/* Mengatur tampilan tombol untuk menutup notifikasi. */
 .alert-close {
     background: transparent;
     border: none;
@@ -1858,22 +2801,27 @@ footer {
     justify-content: center;
 }
 
+/* Mengubah warna tombol tutup notifikasi ketika diarahkan kursor. */
 .alert-close:hover {
     color: #FFFFFF;
 }
 
+/* Mengatur animasi ketika notifikasi muncul. */
 @keyframes alertAppear {
     from {
         opacity: 0;
         transform: translateY(-8px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+/* Menyesuaikan ukuran notifikasi pada layar maksimal 600px. */
 @media (max-width: 600px) {
+    /* Mengurangi padding dan jarak elemen notifikasi. */
     .alert-message {
         padding: 13px;
         gap: 10px;
@@ -1881,12 +2829,13 @@ footer {
 }
 
 
-
 /* =========================================================
-   FONT GLOBAL ONE RENT
-   Menyatukan jenis huruf di seluruh halaman dan komponen.
-   Font utama aplikasi: Outfit.
+   BAGIAN UMUM
+   BAGIAN: FONT GLOBAL WEBSITE
+   DIGUNAKAN PADA: SELURUH HALAMAN DAN SELURUH KOMPONEN ONE RENT
 ========================================================= */
+
+/* Memastikan semua elemen menggunakan font Outfit. */
 html,
 body,
 body * {
